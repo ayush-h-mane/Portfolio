@@ -404,18 +404,18 @@ export const FEATURED_PROJECTS: Project[] = [
   {
     id: 'multilingual-toxicity',
     title: 'Multilingual Sarcasm-Aware Toxicity Detection',
-    subtitle: 'DeBERTa & Streamlit NLP Text Classification Pipeline',
+    subtitle: 'Hybrid DeBERTa & Streamlit NLP Text Classification Pipeline',
     category: 'NLP',
-    description: 'Built a multilingual NLP application to detect sarcasm and toxic content across multiple languages using DeBERTa transformer model and Streamlit UI.',
-    longDescription: 'An advanced NLP pipeline capable of analyzing multilingual text for subtle toxicity and sarcasm using fine-tuned DeBERTa transformers and a real-time Streamlit dashboard.',
-    technologies: ['Python', 'PyTorch', 'DeBERTa', 'Streamlit', 'NLP', 'Scikit-Learn'],
+    description: 'Built a multilingual NLP application to detect sarcasm and toxic content across multiple languages using hybrid DeBERTa transformer models and Streamlit UI.',
+    longDescription: 'An advanced NLP pipeline capable of analyzing multilingual text for subtle toxicity and sarcasm using fine-tuned hybrid DeBERTa transformers and a real-time Streamlit dashboard.',
+    technologies: ['Python', 'PyTorch', 'Hybrid DeBERTa', 'Streamlit', 'NLP', 'Scikit-Learn', 'Transformers'],
     keyFeatures: [
-      'Trained DeBERTa transformer models for sarcasm-aware toxicity identification',
+      'Trained hybrid DeBERTa transformer models for sarcasm-aware toxicity identification',
       'Performed complex multilingual text preprocessing, tokenization, and vectorization',
-      'Enabled real-time prediction through a user-friendly Streamlit web interface'
+      'Enabled real-time prediction through an interactive Streamlit web interface'
     ],
-    architectureDetails: 'Streamlit UI → Tokenizer & Text Preprocessor → Fine-Tuned DeBERTa Transformer → Toxicity Probability & Sarcasm Classification',
-    githubUrl: 'https://github.com/ayush-h-mane/Multilingual-Sarcasm-Aware-Toxicity-Detection',
+    architectureDetails: 'Streamlit UI → Tokenizer & Text Preprocessor → Fine-Tuned Hybrid DeBERTa Model → Toxicity Probability & Sarcasm Classification',
+    githubUrl: 'https://github.com/ayush-h-mane/Multilingual-Sarcasm-Aware-Toxicity-Detection-Using-Hybrid-DeBERTa-Models',
     liveUrl: '#',
     featured: true,
     image: getAssetUrl('/deberta_cover.png')

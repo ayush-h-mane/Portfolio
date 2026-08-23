@@ -35,9 +35,9 @@
 * **Tech Stack:** Python, FastAPI, React.js, OpenCV, MediaPipe, REST APIs
 * **Highlights:** Real-time 3D pose landmark keypoint estimation, geometric garment warping, and FastAPI backend microservices.
 
-### 2. 💬 [Multilingual Sarcasm-Aware Toxicity Detection](https://github.com/ayush-h-mane/Multilingual-Sarcasm-Aware-Toxicity-Detection)
-* **Tech Stack:** Python, PyTorch, DeBERTa, Streamlit, NLP, Scikit-Learn
-* **Highlights:** Fine-tuned DeBERTa transformer model for multilingual sarcasm detection and real-time Streamlit analytics dashboard.
+### 2. 💬 [Multilingual Sarcasm-Aware Toxicity Detection Using Hybrid DeBERTa Models](https://github.com/ayush-h-mane/Multilingual-Sarcasm-Aware-Toxicity-Detection-Using-Hybrid-DeBERTa-Models)
+* **Tech Stack:** Python, PyTorch, Hybrid DeBERTa, Streamlit, NLP, Scikit-Learn, Transformers
+* **Highlights:** Fine-tuned hybrid DeBERTa transformer models for multilingual sarcasm detection and real-time Streamlit analytics dashboard.
 
 ### 3. 🛡️ [ML-Enhanced Suspicious URL Detection for Cybersecurity](https://github.com/ayush-h-mane/ML-Enhanced-Suspicious-URL-Detection-for-Cybersecurity)
 * **Tech Stack:** Python, Scikit-Learn, Pandas, NumPy, Flask
