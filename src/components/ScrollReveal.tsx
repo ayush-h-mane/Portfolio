@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { gsap, prefersReducedMotion } from '../utils/smoothScroll';
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -8,67 +9,68 @@ interface ScrollRevealProps {
   style?: React.CSSProperties;
 }
 
+/**
+ * GSAP + ScrollTrigger powered entrance wrapper.
+ * Automatically renders immediately with zero displacement under prefers-reduced-motion.
+ */
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   delay = 0,
   direction = 'up',
   className = '',
-  style
+  style,
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -30px 0px'
-      }
-    );
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const getTransform = () => {
-    if (isVisible) return 'translate3d(0, 0, 0) scale(1)';
+    const fromVars: gsap.TweenVars = { opacity: 0 };
     switch (direction) {
       case 'up':
-        return 'translate3d(0, 45px, 0) scale(0.94)';
+        fromVars.y = 22;
+        break;
       case 'down':
-        return 'translate3d(0, -45px, 0) scale(0.94)';
+        fromVars.y = -18;
+        break;
       case 'left':
-        return 'translate3d(45px, 0, 0) scale(0.94)';
+        fromVars.x = 22;
+        break;
       case 'right':
-        return 'translate3d(-45px, 0, 0) scale(0.94)';
+        fromVars.x = -22;
+        break;
       case 'scale':
-        return 'translate3d(0, 25px, 0) scale(0.88)';
+        fromVars.y = 14;
+        fromVars.scale = 0.97;
+        break;
       default:
-        return 'translate3d(0, 45px, 0) scale(0.94)';
+        fromVars.y = 22;
     }
-  };
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(el, fromVars, {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        duration: 0.68,
+        delay: delay / 1000,
+        ease: 'power3.out',
+        clearProps: 'transform,willChange',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 94%',
+          once: true,
+        },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, [delay, direction]);
 
   return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: getTransform(),
-        transition: `opacity 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms`,
-        willChange: 'opacity, transform',
-        ...style
-      }}
-    >
+    <div ref={ref} className={className} style={style}>
       {children}
     </div>
   );

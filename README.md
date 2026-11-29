@@ -1,114 +1,164 @@
-# ⚡ AYUSH H MANE — FULL-STACK & AI ENGINEER PORTFOLIO
+# Ayush H Mane — Immersive 3D Developer Portfolio
 
-> **Cyberpunk-Inspired High-Performance Portfolio Platform**  
-> Built with **React 19**, **TypeScript**, **Vite**, **Vanilla CSS Glassmorphism**, **WebGL / HTML5 Canvas**, **Web Audio API**, and **Web Speech API**.
+> **Software Engineer with AI Specialization**  
+> *"Engineering Intelligent Experiences. Building Technology That Matters."*
 
----
-
-## 👨‍💻 About Ayush H Mane
-
-* **Degree:** B.E. in Artificial Intelligence & Machine Learning *(2023 – 2027)*
-* **Institution:** Acharya Institute of Technology, Bengaluru (CGPA: `7.0 / 10`)
-* **Experience:** AI Developer Intern @ GlowLogics Solutions Pvt. Ltd. *(Sep 2025 – Dec 2025)*
-* **Honors & Leadership:** National & State-Level Theatre Winner (NSD Certified), Head of Content & Marketing @ Acharya Kannada Vedike
-* **Location:** Bengaluru, Karnataka, India
-* **Contact:** `+91 9535174767` | `ayushhmane@gmail.com`
-* **Socials:** [GitHub](https://github.com/ayush-h-mane) • [LinkedIn](https://linkedin.com/in/ayush-h-mane) • [Instagram](https://instagram.com/ayush_h_mane)
+**Live Portfolio:** https://ayush-h-mane.github.io/Portfolio/  
+**GitHub:** https://github.com/ayush-h-mane  
+**LinkedIn:** https://linkedin.com/in/ayush-h-mane
 
 ---
 
-## 🌟 Interactive Futuristic Features
+## Overview
 
-- 🌌 **3D Neural Skill Network**: Interactive 3D particle constellation sphere mapping skills by domain (*Programming, Frontend, Backend, AI/ML, Databases*).
-- ⏳ **Cyberpunk Career Time Machine**: Year-scrubbing interactive timeline tracing academic milestones (*SSLC 88.32%, PUC 82.32%, NSD Theatre Awards, GlowLogics AI Internship, B.E. AI & ML Degree*).
-- 🤖 **Voice-Activated AI Assistant**: Integrated Web Speech API microphone input, real-time HTML5 audio waveform canvas visualizer, and voice synthesis responses.
-- 🎯 **Recruiter Match & Tailored Profile Engine**: Role-selection engine generating tailored pitch profiles for AI/GenAI Engineers, Full-Stack Developers, and Systems Engineers.
-- 💻 **Interactive CLI Terminal & Cyber Firewall Game**: Full Linux-style command line shell with custom `hack` mini-game for firewall decryption.
-- 🌧️ **Cyberpunk Matrix Code Rain Overlay**: Full-screen digital rain canvas toggleable from the navbar.
-- 🔊 **Pure Web Audio Synthesizer**: Custom audio engine delivering sound effects for UI interactions with global mute controls.
+An interactive 3D developer portfolio built with **React 19**, **TypeScript**, **Vite 8**, **Three.js**, **Lenis**, **GSAP (ScrollTrigger)**, and custom **React Bits** UI primitives. Designed as a gallery-grade digital exhibition with a default **Light Mode** (`#F7F7F4` / `#315B78`) and cinematic **Dark Mode** (`#101216` / `#86A9C1`), responsive across `320px`–`1920px`, and accessible with full keyboard navigation, `prefers-reduced-motion` support, and a static fallback when WebGL is unavailable.
 
 ---
 
-## 🚀 Real Featured Repositories
+## Professional Profile
 
-### 1. 👔 [VTON – Full-Stack Virtual Try-On Platform](https://github.com/ayush-h-mane/VTON-Virtual-Try-On)
-* **Tech Stack:** Python, FastAPI, React.js, OpenCV, MediaPipe, REST APIs
-* **Highlights:** Real-time 3D pose landmark keypoint estimation, geometric garment warping, and FastAPI backend microservices.
-
-### 2. 💬 [Multilingual Sarcasm-Aware Toxicity Detection Using Hybrid DeBERTa Models](https://github.com/ayush-h-mane/Multilingual-Sarcasm-Aware-Toxicity-Detection-Using-Hybrid-DeBERTa-Models)
-* **Tech Stack:** Python, PyTorch, Hybrid DeBERTa, Streamlit, NLP, Scikit-Learn, Transformers
-* **Highlights:** Fine-tuned hybrid DeBERTa transformer models for multilingual sarcasm detection and real-time Streamlit analytics dashboard.
-
-### 3. 🛡️ [ML-Enhanced Suspicious URL Detection for Cybersecurity](https://github.com/ayush-h-mane/ML-Enhanced-Suspicious-URL-Detection-for-Cybersecurity)
-* **Tech Stack:** Python, Scikit-Learn, Pandas, NumPy, Flask
-* **Highlights:** Extracted URL lexical properties, length metrics, and domain entropy scores for real-time cybersecurity threat scoring.
+- **Name:** Ayush H Mane
+- **Title:** Software Engineer with AI Specialization
+- **Focus Areas:** Full-Stack Development, Backend Engineering, Artificial Intelligence & Machine Learning, Generative AI & LLM Integration, Scalable Software Systems
+- **Education:** B.E. in Artificial Intelligence and Machine Learning — Acharya Institute of Technology, Bengaluru (Visvesvaraya Technological University · VTU, Class of 2027, CGPA: `7.35`)
+- **Experience:** Artificial Intelligence Intern at **Glow Logics Solutions** (three-month internship) & Independent Freelance Software Development
+- **Leadership:** Head of **Acharya Kannada Vedike**, Acharya Institute of Technology
+- **Location:** Bengaluru, Karnataka, India
+- **Contact:** `ayushhmane@gmail.com` · `+91 9535174767`
 
 ---
 
-## 📜 13 Verified Professional Certifications
+## Key Architecture & Features
 
-- 🏅 **Google Data Analytics Professional Certificate** *(Google / Coursera)*
-- ✨ **Career Essentials in Generative AI** *(Microsoft & LinkedIn)*
-- 🐍 **Anaconda Python for Data Science Professional Certificate** *(Anaconda & LinkedIn)*
-- 🧱 **Data Engineering Foundations** *(IBM & LinkedIn)*
-- 💻 **Python for Everybody Specialization** *(University of Michigan / Coursera)*
-- 🌐 **Introduction to Data Warehouses** *(LinkedIn Learning)*
-- 🔒 **Learning Data Governance** *(LinkedIn Learning)*
-- ☁️ **Learning Virtualization & Cloud Systems** *(LinkedIn Learning)*
-- 📡 **Networking & Systems Administration Fundamentals** *(LinkedIn Learning)*
-- 🗣️ **English for Career Development** *(Univ. of Pennsylvania / Coursera)*
-- 📋 **Introduction to Project Management** *(Coursera)*
-- 📝 **Workplace Productivity & MS Word** *(Coursera)*
+### Interactive 3D Universe (`Three.js`)
+- Code-split WebGL canvas (`src/components/three/UniverseScene.tsx`) with a metallic faceted core, torus-knot inner sculpture, precision orbital rings, refractive spheres, 10-node Technology Galaxy constellation, exhibition planes, and atmospheric depth field.
+- Live synchronized Light/Dark lighting and PBR material transitions.
+- Coupled to **Lenis** scroll velocity for subtle momentum-driven camera depth and orbital response.
+- Mobile-first LOD (reduced geometry/particles, skips heavy PMREM on mobile, touch swipe rotation) plus automatic static architectural fallback (`?nowebgl=1` or unsupported WebGL).
+
+### Motion & Interaction (`Lenis` + `GSAP` + `React Bits`)
+- **Lenis Smooth Scrolling** (`src/utils/smoothScroll.ts`) synced to GSAP's ticker and `ScrollTrigger.update`, keeping native mobile touch scrolling (`syncTouch: false`), ref-counted scroll locking for modals/lightboxes, and automatic disable under `prefers-reduced-motion`.
+- **GSAP + ScrollTrigger** choreography: Hero entrance timeline & desktop parallax, scrubbed Career Timeline spine, staggered section reveals, dynamic node/filter transitions, and zero-re-render scroll progress HUD.
+- **React Bits Component Suite** (`src/components/reactbits/`):
+  - `SplitText` — masked character/word typography reveals with `aria-label` preservation
+  - `BlurText` — optical blur-to-sharp tagline animation
+  - `DecryptedText` — monospace telemetry cipher decode for section kickers and live chapter indicators
+  - `ShinyText` — subtle slate metallic sweep on status highlights
+  - `SpotlightCard` — pointer-tracking surface & border illumination
+  - `TiltedCard` — GSAP `quickTo` 3D perspective tilt + glare on portrait and AKV gallery frames
+  - `Magnet` — GSAP elastic magnetic pull on key CTAs
+  - `ClickSpark` — lightweight theme-aware radial click micro-sparks (0% idle CPU)
+  - `ScrollVelocity` — velocity-reactive technology ribbon
+
+### Portfolio Sections & Utilities
+- **Spatial Navigation & Progress Rail:** Fixed frosted header with live telemetry (`00 / UNIVERSE` → `07 / CONNECT`), mobile drawer, resume download, CLI launcher, and persistent Light/Dark theme toggle.
+- **About Me:** Engineering narrative, 5 interactive pillars, and studio portrait.
+- **Interactive Technology Galaxy:** 10 verified technology categories synchronized to 3D constellation nodes, with Orbital Explorer and All-10 Matrix views.
+- **Featured Engineering Exhibition:** Interactive showcase of 6 projects with Problem / Solution / Contribution tabs, AKV English/ಕನ್ನಡ bilingual preview toggle, category filter, and full-specification modal.
+- **Career Timeline, Leadership Gallery & Credentials:** Scrubbed experience timeline, authentic Acharya Kannada Vedike media gallery with lightbox, VTU academic standing (`CGPA 7.35`), Glow Logics AI certification, and expandable archive of 11 verified local course certificates.
+- **AI Portfolio Assistant & Interactive CLI:** Built-in knowledge-grounded assistant (`AIChatBot`, with optional Gemini API key support) and keyboard-accessible developer terminal (`InteractiveTerminal`).
 
 ---
 
-## 🛠️ Technology Stack
+## Featured Projects
+
+| # | Project | Category | Status | Links |
+| :-: | :--- | :--- | :--- | :--- |
+| `01` | **AKV Nuditaranga 2026** *(Flagship)* — Bilingual English & Kannada cultural festival management platform (Web & Android) | Full-Stack · Web & Android | `DEPLOYED` | [Live](https://akv.acharyahabba.com) · [GitHub](https://github.com/ayush-h-mane/akv-nuditaranga-2026) |
+| `02` | **AI-Powered Multi-Clinic Management System** — Multi-tenant healthcare operations architecture with RBAC & audit trails | Full-Stack · Healthcare Tech | `IN DEVELOPMENT` | — |
+| `03` | **Cyber Threat Detection Using Machine Learning** — Network intrusion & anomaly classification pipeline | AI/ML · Cybersecurity | `PROJECT` | [GitHub](https://github.com/ayush-h-mane/Cyber-Threat-Detection-Using-Machine-Learning) |
+| `04` | **ML-Enhanced Suspicious URL Detection** — Streamlit web analyzer for malicious & fraudulent URLs | ML · Cybersecurity | `PROJECT` | [GitHub](https://github.com/ayush-h-mane/ML-Enhanced-Suspicious-URL-Detection-for-Cybersecurity) |
+| `05` | **SentinelMind AI v2.0** — Multilingual, sarcasm-aware content intelligence framework (DeBERTa, Tesseract OCR, PyMuPDF, FastAPI) | AI · NLP | `PROJECT` | — |
+| `06` | **AI-Powered Financial Report Analysis** — Structured LLM financial insight workflow (LangChain + Groq LLM) | Generative AI · FinTech | `PROJECT` | — |
+
+---
+
+## Technical Stack
 
 | Domain | Technologies |
 | :--- | :--- |
-| **Languages** | Python, JavaScript (ES6+), C, SQL |
-| **Frontend** | React 19, Next.js, HTML5, CSS3, Glassmorphism, WebGL / Canvas |
-| **Backend & APIs** | FastAPI, Node.js, Express.js, REST APIs |
-| **AI / ML & Data** | PyTorch, TensorFlow, OpenCV, MediaPipe, Scikit-Learn, Pandas, NumPy |
-| **Databases & Tools**| MySQL, MongoDB, Git, GitHub, VS Code, Vercel, Vite |
+| **Portfolio Core** | React 19, TypeScript, Vite 8, CSS Custom Properties |
+| **3D & Motion** | Three.js, Lenis, GSAP + ScrollTrigger, React Bits |
+| **Languages** | Python, JavaScript, TypeScript, SQL, C, C++ |
+| **Frontend & Mobile** | React.js, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap, Ionic, Capacitor |
+| **Backend & Databases** | FastAPI, Node.js, Express.js, REST APIs, PostgreSQL, Supabase, MySQL, MongoDB |
+| **AI / ML & GenAI** | TensorFlow, PyTorch, Scikit-learn, OpenCV, Pandas, NumPy, LLMs, LangChain, Groq, NLP, Tesseract OCR, PyMuPDF |
+| **Cloud & Tools** | Vercel, GitHub Pages, Git, GitHub, VS Code, Postman, Cursor |
 
 ---
 
-## 💻 Local Development Setup
+## Project Structure
+
+```text
+Portfolio/
+├── index.html                        # SEO metadata, Google Fonts, no-flash theme boot script
+├── vite.config.ts                    # Vite 8 config (host: true, allowedHosts: true, base: './')
+├── public/
+│   ├── akv/                          # Authentic AKV Nuditaranga 2026 visual assets
+│   ├── certificates/                 # Verified Coursera & LinkedIn Learning certificates
+│   ├── ayush_mane.png                # Profile portrait
+│   ├── Ayush_H_Mane_Resume.pdf       # Downloadable resume
+│   ├── cyber_cover.png
+│   └── deberta_cover.png
+└── src/
+    ├── App.tsx                       # Root layout, theme state, Lenis/GSAP & 3D Universe sync
+    ├── index.css                     # Light/Dark design tokens, responsive grids, React Bits CSS
+    ├── data/portfolioData.ts         # Verified profile, 10 skill categories, 6 projects, credentials
+    ├── types/portfolio.ts            # TypeScript interfaces
+    ├── utils/
+    │   ├── smoothScroll.ts           # Lenis + GSAP ScrollTrigger engine & modal scroll locking
+    │   └── ragEngine.ts              # Portfolio assistant knowledge engine
+    └── components/
+        ├── three/                    # UniverseCanvas, UniverseScene (lazy Three.js), UniverseFallback
+        ├── reactbits/                # SplitText, BlurText, DecryptedText, ShinyText, SpotlightCard,
+        │                             # TiltedCard, Magnet, ClickSpark, ScrollVelocity
+        ├── Header.tsx                # Spatial navbar, telemetry code, theme toggle, mobile drawer
+        ├── Hero.tsx                  # GSAP entrance, interactive 3D stage & primary CTAs
+        ├── AboutSection.tsx          # Editorial bio, 5 engineering pillars, TiltedCard portrait
+        ├── SkillsSection.tsx         # 10-category Technology Galaxy + ScrollVelocity ribbon
+        ├── Projects.tsx              # Digital Exhibition stage, AKV switcher, catalogue & modal
+        ├── Experience.tsx            # GSAP ScrollTrigger scrubbed career timeline
+        ├── LeadershipSection.tsx     # Acharya Kannada Vedike profile & lightbox gallery
+        ├── EducationAndCertsSection.tsx
+        ├── Contact.tsx               # Direct channels & FormSubmit contact form
+        ├── AIChatBot.tsx             # Portfolio AI assistant
+        └── InteractiveTerminal.tsx   # Developer CLI overlay
+```
+
+---
+
+## Local Development
 
 ### Prerequisites
-* **Node.js**: `v18.0.0` or higher
-* **npm**: `v9.0.0` or higher
+- **Node.js** `18+`
+- **npm** `9+`
 
-### Installation & Execution
+### Commands
 
 ```bash
-# Clone the repository
-git clone https://github.com/ayush-h-mane/Portfolio.git
-
-# Navigate into project directory
-cd Portfolio
-
 # Install dependencies
 npm install
 
-# Start local development server
+# Start Vite dev server (accessible on localhost & LAN / port-forwarding)
 npm run dev
-```
 
-The application will run locally at `http://localhost:5174/Portfolio/`.
+# Type-check with TypeScript
+npx tsc -p tsconfig.app.json --noEmit
 
-### Production Build
+# Lint with oxlint
+npm run lint
 
-```bash
-# Compile production bundle
+# Build production bundle into dist/
 npm run build
 
 # Preview production build locally
 npm run preview
 ```
 
+By default, the dev server runs at `http://localhost:5173/` (with `host: true` enabled in `vite.config.ts` for LAN preview and port forwarding).
+
 ---
 
-## 📄 License & Attribution
-Designed & Engineered by **Ayush H Mane** © 2026. All rights reserved.
+## License
+
+© 2026 **Ayush H Mane**. All rights reserved.

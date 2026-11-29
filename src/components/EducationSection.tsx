@@ -1,177 +1,218 @@
 import React from 'react';
-import { GraduationCap, Award, BookOpen, Calendar, MapPin, CheckCircle2, School } from 'lucide-react';
+import { Award, BookOpen, Calendar, CheckCircle2, GraduationCap, MapPin } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { ScrollReveal } from './ScrollReveal';
 
 export const EducationSection: React.FC = () => {
-  return (
-    <section id="education" className="section-container" style={{ position: 'relative' }}>
-      {/* Header */}
-      <ScrollReveal direction="down">
-        <div className="section-header">
-          <span className="bullet-dot" />
-          <h2>EDUCATION & SCHOOLING HISTORY</h2>
-        </div>
-      </ScrollReveal>
+  const { education } = PERSONAL_INFO;
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
-        {/* Main BE Degree Card */}
-        <ScrollReveal direction="right" delay={100}>
-          <div
-            className="glass-card pop-card"
+  return (
+    <div className="section-band">
+      <section id="education" className="section-container">
+        <ScrollReveal>
+          <div className="section-header-block">
+            <div className="section-kicker">Education</div>
+            <h2 className="section-heading">Academic Background</h2>
+          </div>
+        </ScrollReveal>
+
+        <ScrollReveal delay={70}>
+          <article
+            className="surface-card"
             style={{
-              padding: '2rem',
+              padding: '2.1rem',
               display: 'flex',
               flexDirection: 'column',
-              gap: '1.25rem',
+              gap: '1.5rem',
               position: 'relative',
-              overflow: 'hidden'
+              overflow: 'hidden',
             }}
           >
-            {/* Top Badge Accent */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  padding: '0.35rem 0.85rem',
-                  borderRadius: '99px',
-                  background: 'rgba(220, 38, 38, 0.12)',
-                  border: '1px solid rgba(239, 68, 68, 0.25)',
-                  color: '#ef4444',
-                  fontSize: '0.78rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.05em'
-                }}
-              >
-                <GraduationCap size={15} />
-                BACHELOR OF ENGINEERING (UNDERGRADUATE)
-              </span>
-
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Calendar size={14} color="#ef4444" />
-                {PERSONAL_INFO.education.period}
-              </span>
-            </div>
-
-            <div>
-              <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-white)', lineHeight: 1.25 }}>
-                {PERSONAL_INFO.education.degree}
-              </h3>
-              <div style={{ fontSize: '1rem', fontWeight: 700, color: '#ef4444', marginTop: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <MapPin size={15} />
-                {PERSONAL_INFO.education.institution}
-              </div>
-            </div>
-
-            {/* CGPA Box */}
+            {/* Top Row: Degree, Institution, Timeline & CGPA */}
             <div
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '1rem',
-                padding: '0.85rem 1.25rem',
-                borderRadius: '12px',
-                background: 'rgba(220, 38, 38, 0.08)',
-                border: '1px solid rgba(220, 38, 38, 0.2)',
-                width: 'fit-content'
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '1.5rem',
               }}
             >
-              <Award size={22} color="#ef4444" />
-              <div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                  ACADEMIC PERFORMANCE
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', maxWidth: '680px' }}>
+                <div
+                  style={{
+                    width: '48px',
+                    height: '48px',
+                    borderRadius: '12px',
+                    background: 'var(--accent-soft)',
+                    border: '1px solid var(--accent-border)',
+                    color: 'var(--accent-text)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    marginTop: '2px',
+                  }}
+                >
+                  <GraduationCap size={24} />
                 </div>
-                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-white)' }}>
-                  CGPA: <span style={{ color: '#ef4444' }}>{PERSONAL_INFO.education.cgpa}</span>
+
+                <div>
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                      fontFamily: 'var(--font-code)',
+                      fontSize: '0.75rem',
+                      fontWeight: 600,
+                      color: 'var(--accent-text)',
+                      marginBottom: '0.35rem',
+                    }}
+                  >
+                    <Calendar size={13} />
+                    <span>{education.period}</span>
+                  </span>
+
+                  <h3
+                    style={{
+                      fontFamily: 'var(--font-heading)',
+                      fontSize: 'clamp(1.2rem, 2.2vw, 1.5rem)',
+                      fontWeight: 800,
+                      color: 'var(--text-heading)',
+                      lineHeight: 1.25,
+                      letterSpacing: '-0.02em',
+                    }}
+                  >
+                    {education.degree}
+                  </h3>
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: '0.5rem 1.25rem',
+                      marginTop: '0.55rem',
+                      fontSize: '0.94rem',
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                        color: 'var(--text-heading)',
+                        fontWeight: 600,
+                      }}
+                    >
+                      <MapPin size={15} color="var(--accent-text)" />
+                      {education.institution}
+                    </span>
+                    <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
+                      {education.university}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* CGPA Metric Pill */}
+              <div
+                style={{
+                  padding: '0.95rem 1.35rem',
+                  borderRadius: '14px',
+                  background: 'var(--bg-subtle)',
+                  border: '1px solid var(--border-subtle)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.85rem',
+                }}
+              >
+                <Award size={22} color="var(--accent-text)" />
+                <div>
+                  <div
+                    style={{
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.07em',
+                      color: 'var(--text-faint)',
+                    }}
+                  >
+                    Current CGPA
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: 'var(--font-heading)',
+                      fontSize: '1.35rem',
+                      fontWeight: 800,
+                      color: 'var(--text-heading)',
+                      lineHeight: 1.15,
+                    }}
+                  >
+                    {education.cgpa}
+                    <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-muted)' }}>
+                      {' '}
+                      / 10
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Core Specialization Focus Areas */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginTop: '0.5rem' }}>
-              <h4 style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-white)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <BookOpen size={16} color="#ef4444" />
-                Core Academic Specializations:
-              </h4>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.6rem' }}>
-                {[
-                  'Artificial Intelligence & ML Algorithms',
-                  'Computer Vision & MediaPipe Pose Engine',
-                  'NLP & DeBERTa Transformer Models',
-                  'Data Structures & Algorithm Design',
-                  'SQL & Database Systems (MySQL, MongoDB)',
-                  'Full-Stack Web Engineering (React, FastAPI)'
-                ].map((area, idx) => (
-                  <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                    <CheckCircle2 size={14} color="#ef4444" style={{ flexShrink: 0 }} />
+            {/* Academic Focus Areas */}
+            <div
+              style={{
+                paddingTop: '1.25rem',
+                borderTop: '1px solid var(--border-subtle)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.85rem',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  fontSize: '0.84rem',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.05em',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                <BookOpen size={15} color="var(--accent-text)" />
+                <span>Core Academic Focus</span>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+                  gap: '0.65rem 1.25rem',
+                }}
+              >
+                {education.focusAreas.map((area) => (
+                  <div
+                    key={area}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.5rem',
+                      fontSize: '0.9rem',
+                      color: 'var(--text-body)',
+                    }}
+                  >
+                    <CheckCircle2 size={15} color="var(--accent-text)" style={{ flexShrink: 0 }} />
                     <span>{area}</span>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
+          </article>
         </ScrollReveal>
-
-        {/* Pre-University & Schooling History Column */}
-        <ScrollReveal direction="left" delay={150}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-white)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <School size={20} color="#ef4444" />
-              <span>Schooling & Pre-University Credentials</span>
-            </h3>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {PERSONAL_INFO.education.history.slice(1).map((item, idx) => (
-                <ScrollReveal key={idx} delay={200 + idx * 100} direction="up">
-                  <div
-                    className="glass-card pop-card"
-                    style={{
-                      padding: '1.25rem 1.5rem',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.5rem'
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                      <span
-                        style={{
-                          fontSize: '0.72rem',
-                          fontWeight: 700,
-                          color: '#ef4444',
-                          padding: '2px 10px',
-                          borderRadius: '99px',
-                          background: 'rgba(220, 38, 38, 0.1)',
-                          border: '1px solid rgba(220, 38, 38, 0.2)',
-                          letterSpacing: '0.05em'
-                        }}
-                      >
-                        {item.type === 'puc' ? 'SENIOR SECONDARY (PUC)' : 'SECONDARY SCHOOL (SSLC)'}
-                      </span>
-                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                        {item.period}
-                      </span>
-                    </div>
-
-                    <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-white)' }}>
-                      {item.degree}
-                    </h4>
-
-                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#ef4444' }}>
-                      {item.institution} — <span style={{ color: 'var(--text-white)', fontWeight: 800 }}>Grade: {item.grade}</span>
-                    </div>
-
-                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                      {item.details}
-                    </p>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };

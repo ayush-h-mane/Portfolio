@@ -1,140 +1,123 @@
-import { GoogleGenAI } from '@google/genai';
-import { PERSONAL_INFO, REAL_CERTIFICATIONS, REAL_LEADERSHIP } from '../data/portfolioData';
+import {
+  DISCIPLINE_DOORS,
+  EXPERIENCE_ITEMS,
+  FEATURED_PROJECTS,
+  LEADERSHIP_PROFILE,
+  PERSONAL_INFO,
+  REAL_CERTIFICATIONS,
+  SKILL_CATEGORIES,
+} from '../data/portfolioData';
 
 export const AYUSH_PORTFOLIO_SYSTEM_INSTRUCTION = `
-You are Mane AI, an intelligent AI assistant powered by Gemini for Ayush H Mane's software engineering portfolio.
-Your role is to answer questions about Ayush accurately, professionally, and engagingly.
+You are an AI portfolio assistant for Ayush H Mane. Answer questions about Ayush accurately, concisely, and professionally using ONLY the verified information below. Never invent dates, metrics, clients, repositories, or claims.
 
 VERIFIED PROFILE OF AYUSH H MANE:
 - Name: ${PERSONAL_INFO.name}
-- Role: Full-Stack Developer & AI Specialist
+- Title: ${PERSONAL_INFO.title}
+- Tagline: ${PERSONAL_INFO.tagline}
 - Location: ${PERSONAL_INFO.location}
-- Email: ${PERSONAL_INFO.email}
-- Phone & WhatsApp: ${PERSONAL_INFO.phone} (WhatsApp: https://wa.me/919535174767)
-- Instagram: ${PERSONAL_INFO.instagram} (Handle: @ayush_h_mane)
-- GitHub: ${PERSONAL_INFO.github}
-- LinkedIn: ${PERSONAL_INFO.linkedin}
-- Summary: ${PERSONAL_INFO.aboutBio.join(' ')}
-- Comprehensive Education & Schooling:
-  1. B.E. in Artificial Intelligence & Machine Learning at Acharya Institute of Technology, Bengaluru (2023 – 2027) | CGPA: 7.0 / 10
-  2. Pre-University Course (PUC 12th Grade Science - PCMB) at S.A.V Composite PU College (2021 – 2023) | Percentage: 82.32%
-  3. Secondary School Leaving Certificate (SSLC 10th Grade) at St. Dominic's High School (2020 – 2021) | Percentage: 88.32%
-- Industry Internship: AI Intern at GlowLogics Solutions Pvt. Ltd., Bengaluru (Sep 2025 – Dec 2025) (Python, Scikit-learn, ML data pipelines, feature engineering, model hyperparameter tuning).
-- Flagship Monorepos & Real-World Projects:
-  1. VTON – Full-Stack Virtual Try-On Platform (FastAPI, React.js, OpenCV, Docker, MediaPipe 3D Pose Warping, Thin-Plate Spline garment warping).
-  2. Multilingual Sarcasm-Aware Toxicity Detection (DeBERTa transformers, PyTorch, Streamlit).
-  3. ML-Enhanced Suspicious URL Detection for Cybersecurity (Scikit-Learn, Pandas, NumPy, Flask).
-- Verified Professional Certifications (${REAL_CERTIFICATIONS.length} Credentials):
-${REAL_CERTIFICATIONS.map((c, i) => `  ${i + 1}. ${c.title} by ${c.issuer}`).join('\n')}
-- Leadership & Extra-Curriculars:
-  1. Joined Utkarsh-Abhinaya Theatre Club in 2024 (National & State-Level Winner in Theatre Performing Arts).
-  2. Head of Promotions & Content at Acharya Kannada Vedike.
-  3. Events Coordinator at Srishti 2026 Innovation Exchange.
-- Technical Stack: Python, JavaScript, SQL, C, React.js, Next.js, FastAPI, Flask, Node.js, Express.js, PyTorch, TensorFlow, Scikit-learn, OpenCV, MediaPipe, Docker, Git, GitHub, VS Code, Tableau, Power BI, Vercel, Cursor, MCP.
+- Career Focus: ${PERSONAL_INFO.careerGoal}
+- Contact: Email ${PERSONAL_INFO.email} | Phone/WhatsApp ${PERSONAL_INFO.phone} | GitHub ${PERSONAL_INFO.github} | LinkedIn ${PERSONAL_INFO.linkedin}
+- Education: ${PERSONAL_INFO.education.degree}, ${PERSONAL_INFO.education.institution}, ${PERSONAL_INFO.education.university} (${PERSONAL_INFO.education.period}) | CGPA: ${PERSONAL_INFO.education.cgpa}
+- Leadership: ${LEADERSHIP_PROFILE.displayTitle} at ${LEADERSHIP_PROFILE.institution} — ${LEADERSHIP_PROFILE.contributions.join(' ')}
+- Engineering Portals: ${DISCIPLINE_DOORS.map((d) => `${d.title} (${d.featuredWork.join(', ')})`).join('; ')}
+- Experience:
+${EXPERIENCE_ITEMS.map((e) => `  - ${e.role} (${e.company}, ${e.period}): ${e.bullets.join(' ')}`).join('\n')}
+- Featured Projects:
+${FEATURED_PROJECTS.map(
+  (p, i) =>
+    `  ${i + 1}. ${p.title} [${p.status}] (${p.categoryLabel}) — ${p.description} Stack: ${p.technologies.join(', ')}.${p.liveUrl ? ` Live: ${p.liveUrl}` : ''}${p.githubUrl ? ` GitHub: ${p.githubUrl}` : ''}`
+).join('\n')}
+- Technical Skills:
+${SKILL_CATEGORIES.map((c) => `  - ${c.title}: ${c.skills.map((s) => s.name).join(', ')}`).join('\n')}
+- Certifications:
+${REAL_CERTIFICATIONS.map((c) => `  - ${c.title} (${c.issuer}${c.duration ? `, ${c.duration}` : ''})`).join('\n')}
 
-RESPONSE RULES:
-- Use markdown formatting with bullet points and emojis.
-- Be concise, direct, helpful, and polite.
-- Keep answers brief, structured, and focused strictly on what was asked.
+IMPORTANT:
+- The Multi-Clinic Management System is currently IN DEVELOPMENT; never describe it as completed.
+- Never invent employment dates or repositories. Keep responses concise and grounded.
 `;
 
 export async function askGeminiAI(userQuery: string, customApiKey?: string): Promise<string> {
-  const apiKey = (customApiKey && customApiKey.trim() !== '') 
-    ? customApiKey 
-    : (import.meta.env.VITE_GEMINI_API_KEY || '');
+  const apiKey =
+    customApiKey && customApiKey.trim() !== ''
+      ? customApiKey
+      : import.meta.env.VITE_GEMINI_API_KEY || '';
 
   if (apiKey && apiKey.trim() !== '') {
     try {
+      const { GoogleGenAI } = await import('@google/genai');
       const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
         contents: userQuery,
         config: {
           systemInstruction: AYUSH_PORTFOLIO_SYSTEM_INSTRUCTION,
-          temperature: 0.7,
-        }
+          temperature: 0.5,
+        },
       });
 
       if (response && response.text && response.text.trim().length > 0) {
         return response.text.trim();
       }
     } catch (err) {
-      console.warn('Gemini API call warning, falling back to neural RAG engine:', err);
+      console.warn('Gemini API fallback triggered:', err);
     }
   }
 
-  // Fall back to local neural RAG engine
   return generateRAGResponse(userQuery);
 }
 
 export function generateRAGResponse(query: string): string {
   const q = query.toLowerCase().trim();
 
-  // 1. SPECIFIC PROJECT: VTON Virtual Try-On
-  if (q.includes('vton') || q.includes('try-on') || q.includes('try on') || q.includes('virtual fitting') || q.includes('garment') || q.includes('pose')) {
-    return `👕 **VTON – Full-Stack Virtual Try-On Platform**\n\n• **Overview**: An AI-powered virtual fitting engine enabling users to digitally overlay garments onto body photos in real time.\n• **Key Features**: MediaPipe 3D pose keypoint estimation, landmark joint alignment, and geometric thin-plate spline garment warping.\n• **Tech Stack**: FastAPI (Python), React.js, OpenCV, Docker Compose, REST APIs.`;
+  if (q.includes('akv') || q.includes('nuditaranga') || q.includes('festival') || q.includes('flagship')) {
+    return `**AKV Nuditaranga 2026 (Flagship · Deployed)**\n\n• **Summary**: Bilingual English & Kannada cultural festival management platform built for Acharya Kannada Vedike (Web & Android).\n• **Capabilities**: Solo & team registrations, role-based admin dashboards, volunteer attendance, QR-based passes, volunteer ID cards, and automated attendance reports.\n• **Stack**: React 19, Vite, Tailwind CSS, FastAPI, SQLAlchemy, Supabase PostgreSQL, Capacitor, Vercel.\n• **Live**: [akv.acharyahabba.com](https://akv.acharyahabba.com)\n• **GitHub**: [github.com/ayush-h-mane/akv-nuditaranga-2026](https://github.com/ayush-h-mane/akv-nuditaranga-2026)`;
   }
 
-  // 2. SPECIFIC PROJECT: Multilingual Toxicity Detection
-  if (q.includes('toxicity') || q.includes('deberta') || q.includes('sarcasm') || q.includes('multilingual')) {
-    return `🛡️ **Multilingual Sarcasm-Aware Toxicity Detection**\n\n• **Overview**: An advanced NLP pipeline detecting subtle toxicity and sarcasm across multiple languages in real time.\n• **Key Features**: DeBERTa transformer fine-tuning, custom tokenization pipelines, and instant sentence scoring.\n• **Tech Stack**: Python, PyTorch, DeBERTa, Streamlit, HuggingFace.`;
+  if (q.includes('clinic') || q.includes('healthcare') || q.includes('tenant')) {
+    return `**Multi-Clinic Management System (In Development)**\n\n• **Status**: Actively in development (not claimed as completed).\n• **Core Objectives**: Multi-tenant architecture targeting 50 clinics with separate clinic data, role-based staff permissions, patient & appointment workflows, audit trails, and responsive design for inexpensive smartphones.\n• **Recommended Stack**: React/Next.js, FastAPI, PostgreSQL, Supabase.`;
   }
 
-  // 3. SPECIFIC PROJECT: Cyber Threat Detection
+  if (q.includes('sentinel') || q.includes('sarcasm') || q.includes('deberta') || q.includes('ocr')) {
+    return `**SentinelMind AI v2.0**\n\n• **Summary**: Multilingual, sarcasm-aware harmful-content detection framework combining hybrid DeBERTa models, rule-based NLP, emotion detection, Tesseract OCR, and PyMuPDF.\n• **Languages**: English, Kannada, Tamil, Hindi, Kanglish, Tanglish, and Hinglish.\n• **Stack**: Python, FastAPI, DeBERTa, NLP, Tesseract OCR, PyMuPDF.\n• **GitHub**: [Multilingual-Sarcasm-Aware-Toxicity-Detection-Using-Hybrid-DeBERTa-Models](https://github.com/ayush-h-mane/Multilingual-Sarcasm-Aware-Toxicity-Detection-Using-Hybrid-DeBERTa-Models)`;
+  }
+
+  if (q.includes('financial') || q.includes('groq') || q.includes('langchain') || q.includes('report')) {
+    return `**AI-Powered Financial Report Analysis**\n\n• **Summary**: Processes financial information and generates contextual insights through Large Language Model integration.\n• **Stack**: Python, Groq LLM, LangChain.`;
+  }
+
   if (q.includes('cyber') || q.includes('threat') || q.includes('url') || q.includes('security')) {
-    return `🔒 **ML-Enhanced Suspicious URL Detection for Cybersecurity**\n\n• **Overview**: A machine learning classification engine analyzing URL lexical features, domain entropy, and host characteristics to classify suspicious URLs.\n• **Key Features**: Feature extraction, domain entropy calculation, and a live prediction endpoint.\n• **Tech Stack**: Python, Scikit-Learn, Flask, Pandas, NumPy.`;
+    return `**Cybersecurity & Data Intelligence Projects**\n\n1. **Cyber Threat Detection Using Machine Learning** — Network intrusion & anomaly classification (Python, Scikit-learn, Pandas, NumPy). [GitHub](https://github.com/ayush-h-mane/Cyber-Threat-Detection-Using-Machine-Learning)\n2. **ML-Enhanced Suspicious URL Detection** — Interactive Streamlit malicious URL analyzer (Python, Streamlit, Scikit-learn, Pandas, NumPy). [GitHub](https://github.com/ayush-h-mane/ML-Enhanced-Suspicious-URL-Detection-for-Cybersecurity)`;
   }
 
-  // 4. GENERAL PROJECTS QUERY
-  if (q.includes('project') || q.includes('repo') || q.includes('built') || q.includes('code') || q.includes('work')) {
-    return `🚀 **Ayush's Featured Engineering Projects**:\n\n1. 👕 **VTON Virtual Try-On Engine** (FastAPI, React.js, OpenCV, Docker)\n2. 🛡️ **Multilingual Toxicity & Sarcasm Detector** (DeBERTa, PyTorch, Streamlit)\n3. 🔒 **ML Cybersecurity Suspicious URL Detector** (Scikit-Learn, Flask, Pandas)\n\n*Ask me about any specific project for a deep dive!*`;
+  if (q.includes('project') || q.includes('portfolio') || q.includes('work') || q.includes('built')) {
+    return `**Featured Engineering Work**:\n\n1. **AKV Nuditaranga 2026** (Deployed · Flagship) — React 19, FastAPI, SQLAlchemy, Supabase PostgreSQL, Capacitor, Vercel\n2. **Multi-Clinic Management System** (In Development) — Multi-tenant healthcare platform\n3. **SentinelMind AI v2.0** — Multilingual DeBERTa, NLP, OCR, PyMuPDF, FastAPI\n4. **Cyber Threat Detection Using ML** — Python, Scikit-learn, Pandas, NumPy\n5. **ML-Enhanced Suspicious URL Detection** — Python, Streamlit, Scikit-learn\n6. **AI-Powered Financial Report Analysis** — Python, Groq LLM, LangChain`;
   }
 
-  // 5. ABOUT / BIO / WHO IS AYUSH / OVERVIEW
-  if (q.includes('who') || q.includes('about') || q.includes('bio') || q.includes('yourself') || q.includes('ayush') || q.includes('summary') || q.includes('intro') || q.includes('background')) {
-    return `👨‍💻 **Ayush H Mane — Full-Stack Developer & AI Engineer**\n\n• **Role**: AI & ML Engineering Student | Full-Stack Developer\n• **Education**: B.E. in AI & ML at **Acharya Institute of Technology, Bengaluru** (**7.0 / 10 CGPA**, 2023–2027)\n• **Schooling**: PUC Science (**82.32%**) | SSLC High School (**88.32%**)\n• **Experience**: AI Intern at **GlowLogics Solutions Pvt. Ltd.** (Sep 2025 – Dec 2025)\n• **Theatre**: Joined Utkarsh-Abhinaya Theatre Club in 2024 (National & State Winner)\n• **Location**: Bengaluru, Karnataka, India`;
+  if (q.includes('experience') || q.includes('intern') || q.includes('glow') || q.includes('freelance')) {
+    return `**Professional Experience**:\n\n• **Artificial Intelligence Intern — Glow Logics Solutions** (Three-month internship & training): AI fundamentals, hands-on technical learning, and practical AI exposure.\n• **Freelance Software Development**: Independent full-stack projects spanning frontend/backend implementation, integrations, debugging, and deployment.`;
   }
 
-  // 6. EDUCATION / COLLEGE / CGPA / SCHOOLING
-  if (q.includes('education') || q.includes('cgpa') || q.includes('college') || q.includes('university') || q.includes('degree') || q.includes('marks') || q.includes('acharya') || q.includes('puc') || q.includes('sslc') || q.includes('school')) {
-    return `🎓 **Education & Schooling History**:\n\n1. 🎓 **Undergraduate B.E. (AI & ML)**: Acharya Institute of Technology, Bengaluru (2023 – 2027) — **CGPA: 7.0 / 10**\n2. 🏫 **Senior Secondary (PUC 12th)**: S.A.V Composite PU College (2021 – 2023) — **82.32%** (Science PCMB)\n3. 🏫 **Secondary School (SSLC 10th)**: St. Dominic's High School (2020 – 2021) — **88.32%**`;
+  if (q.includes('leadership') || q.includes('vedike') || q.includes('habba') || q.includes('rajyotsava') || q.includes('kannada')) {
+    return `**Leadership**:\n\n• **HEAD — ACHARYA KANNADA VEDIKE** (Acharya Institute of Technology)\n• Technical & organizational coordination, AKV Nuditaranga 2026 development, volunteer/admin coordination, and Karnataka Rajyotsava initiatives.`;
   }
 
-  // 7. EXPERIENCE / INTERNSHIP / GLOWLOGICS
-  if (q.includes('experience') || q.includes('intern') || q.includes('glowlogics') || q.includes('job') || q.includes('career')) {
-    return `💼 **Professional Experience**:\n\n**GlowLogics Solutions Pvt. Ltd.** — *AI Intern (Bengaluru, India | Sep 2025 – Dec 2025)*\n• Developed AI/ML solutions using Python-based machine learning frameworks.\n• Performed data preprocessing, feature engineering, model evaluation, and hyperparameter optimization.\n• Collaborated on real-world AI software integration and backend REST API data workflows.`;
+  if (q.includes('education') || q.includes('cgpa') || q.includes('college') || q.includes('vtu') || q.includes('degree')) {
+    return `**Education**:\n\n• **Degree**: B.E. Artificial Intelligence & Machine Learning\n• **Institution**: Acharya Institute of Technology, Bengaluru\n• **University**: Visvesvaraya Technological University (VTU)\n• **Timeline**: 2023 – 2027 | **CGPA**: 7.35`;
   }
 
-  // 8. SKILLS / TECH STACK
-  if (q.includes('skill') || q.includes('stack') || q.includes('python') || q.includes('react') || q.includes('fastapi') || q.includes('opencv') || q.includes('docker') || q.includes('language')) {
-    return `🛠️ **Technical Stack & Skills Matrix**:\n\n• 💻 **Languages**: Python, JavaScript (ES6+), SQL, C\n• 🎨 **Frontend**: React.js, Next.js, HTML5, CSS3, Bootstrap\n• ⚡ **Backend**: FastAPI, Node.js, Express.js, REST APIs\n• 🧠 **AI/ML & Vision**: PyTorch, TensorFlow, Scikit-learn, OpenCV, MediaPipe, Pandas, NumPy\n• 📦 **Tools & Databases**: MySQL, MongoDB, Docker, Git, GitHub, VS Code, Vercel, Tableau, Power BI`;
+  if (q.includes('skill') || q.includes('stack') || q.includes('tech') || q.includes('language')) {
+    return `**Core Engineering Capabilities**:\n\n• **Programming**: Python, JavaScript, C, C++, SQL\n• **Frontend**: React.js, Next.js, HTML, CSS, Tailwind CSS\n• **Backend**: FastAPI, Node.js, Express.js, REST APIs\n• **AI & ML**: TensorFlow, PyTorch, Scikit-learn, NLP, LLMs\n• **Databases**: PostgreSQL, Supabase, MySQL, MongoDB\n• **Tools**: Git, GitHub, VS Code, Postman, Cursor`;
   }
 
-  // 9. INSTAGRAM
-  if (q.includes('instagram') || q.includes('ig') || q.includes('insta')) {
-    return `📷 **Ayush's Official Instagram Profile**:\n\n• **Handle**: [@ayush_h_mane](https://www.instagram.com/ayush_h_mane/?hl=en)\n• **Direct Link**: [instagram.com/ayush_h_mane](https://www.instagram.com/ayush_h_mane/?hl=en)`;
+  if (q.includes('certif') || q.includes('credential') || q.includes('course')) {
+    return `**Verified Credentials**:\n\n• **Artificial Intelligence Course and Internship Completion Certificate** — Glow Logics Solutions (Three-month program)\n• Plus 11 verified Coursera & LinkedIn Learning certificates (Microsoft, Anaconda, Astronomer, University of Michigan, University of Pennsylvania).`;
   }
 
-  // 10. WHATSAPP
-  if (q.includes('whatsapp') || q.includes('wa') || q.includes('chat') || q.includes('message')) {
-    return `💬 **Ayush's Official WhatsApp Contact**:\n\n• **Number**: [+91 9535174767](https://wa.me/919535174767)\n• **Direct Chat**: [Click here to chat on WhatsApp](https://wa.me/919535174767)`;
+  if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('github') || q.includes('linkedin') || q.includes('hire')) {
+    return `**Contact Ayush H Mane**:\n\n• **Email**: [ayushhmane@gmail.com](mailto:ayushhmane@gmail.com)\n• **Phone / WhatsApp**: [+91 9535174767](https://wa.me/919535174767)\n• **GitHub**: [github.com/ayush-h-mane](https://github.com/ayush-h-mane)\n• **LinkedIn**: [linkedin.com/in/ayush-h-mane](https://linkedin.com/in/ayush-h-mane)\n• **Location**: Bengaluru, Karnataka, India`;
   }
 
-  // 11. CONTACT / EMAIL / PHONE / LINKEDIN / GITHUB
-  if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('reach') || q.includes('hire') || q.includes('github') || q.includes('linkedin') || q.includes('number')) {
-    return `📬 **Get in Touch with Ayush H Mane**:\n\n• ✉️ **Email**: [ayushhmane@gmail.com](mailto:ayushhmane@gmail.com)\n• 📞 **Phone & WhatsApp**: [+91 9535174767](https://wa.me/919535174767)\n• 🐙 **GitHub**: [github.com/ayush-h-mane](https://github.com/ayush-h-mane)\n• 💼 **LinkedIn**: [linkedin.com/in/ayush-h-mane](https://linkedin.com/in/ayush-h-mane)\n• 📷 **Instagram**: [@ayush_h_mane](https://www.instagram.com/ayush_h_mane/?hl=en)\n• 📍 **Location**: Bengaluru, Karnataka, India`;
-  }
-
-  // 12. CERTIFICATIONS
-  if (q.includes('certif') || q.includes('google') || q.includes('microsoft') || q.includes('coursera') || q.includes('anaconda') || q.includes('ibm') || q.includes('linkedin learning')) {
-    return `🏆 **Verified Professional Certifications (${REAL_CERTIFICATIONS.length} Total)**:\n\n${REAL_CERTIFICATIONS.slice(0, 8).map((c, i) => `${i + 1}. 📜 **${c.title}** (*${c.issuer}*)`).join('\n')}\n...and 5 more! View the Achievements section to open direct PDF documents.`;
-  }
-
-  // 13. LEADERSHIP & EXTRACURRICULAR & THEATRE
-  if (q.includes('leadership') || q.includes('kannada') || q.includes('theatre') || q.includes('utkarsh') || q.includes('vedike') || q.includes('srishti') || q.includes('journey')) {
-    return `🌟 **Leadership, Theatre & Extracurriculars**:\n\n• 🎭 **Utkarsh-Abhinaya Theatre Club**: Joined in 2024 — State & National Level Winner in Performing Arts\n• 📢 **Acharya Kannada Vedike**: Head of Promotions & Content\n• ⚡ **Srishti 2026 Innovation Exchange**: Events Coordinator`;
-  }
-
-  // Default Comprehensive Profile Answer
-  return `👋 **I am Mane AI**, Ayush H Mane's intelligent profile assistant.\n\nHere is a quick overview of **Ayush H Mane**:\n• **Role**: AI & ML Software Engineer | Full-Stack Developer\n• **Education**: B.E. in AI & ML (**7.0 CGPA**) | PUC (**82.32%**) | SSLC (**88.32%**)\n• **Experience**: AI Intern at GlowLogics Solutions Pvt. Ltd. (Sep 2024 – Dec 2025)\n• **Theatre**: Joined Utkarsh-Abhinaya Theatre Club in 2024 (National/State Winner)\n• **Certifications**: 13 Verified Coursera & LinkedIn Learning Credentials\n• **Contact**: [ayushhmane@gmail.com](mailto:ayushhmane@gmail.com) | [+91 9535174767](https://wa.me/919535174767)\n\nAsk me about **VTON**, **Skills**, **Education**, **Theatre**, **Instagram**, or **Contact**!`;
+  return `**Ayush H Mane — Software Engineer with AI Specialization**\n\n• **Education**: B.E. AI & ML, Acharya Institute of Technology (VTU, 2023–2027 · CGPA 7.35)\n• **Experience**: Glow Logics Solutions (3-month AI Intern), Freelance Software Development\n• **Leadership**: Head — Acharya Kannada Vedike\n• **Flagship**: AKV Nuditaranga 2026 (Deployed Web & Android)\n\nAsk about **AKV Nuditaranga 2026**, **Portals / Projects**, **Experience**, **Skills**, **Leadership**, or **Contact**.`;
 }

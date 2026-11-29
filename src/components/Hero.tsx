@@ -1,254 +1,320 @@
-import React from 'react';
-import { ArrowRight, MessageSquare, Terminal, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Download,
+  Mail,
+  MapPin,
+} from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './Icons';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import type { NavSection } from '../types/portfolio';
+import { gsap, prefersReducedMotion } from '../utils/smoothScroll';
+import { BlurText, DecryptedText, Magnet, SplitText } from './reactbits';
 
 interface HeroProps {
-  onOpenTerminal?: () => void;
+  onNavigate: (section: NavSection) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
+export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.hero-gsap-item',
+        { opacity: 0, y: 16 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.065,
+          delay: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      );
+
+      // Subtle architectural rise reveal for the transparent portrait cutout
+      gsap.fromTo(
+        '.hero-portrait-cutout',
+        { opacity: 0, y: 26 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          delay: 0.14,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      );
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="home"
-      style={{
-        position: 'relative',
-        minHeight: '88vh',
-        display: 'flex',
-        alignItems: 'center',
-        paddingTop: '2rem',
-        paddingBottom: '4rem',
-        overflow: 'hidden'
-      }}
+      className="hero-editorial-section"
+      aria-label="Personal Introduction"
     >
-      {/* Background Glows */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '-15%',
-          right: '5%',
-          width: '500px',
-          height: '500px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(220, 38, 38, 0.18) 0%, rgba(153, 27, 27, 0.05) 50%, transparent 70%)',
-          filter: 'blur(70px)',
-          zIndex: 0,
-          pointerEvents: 'none'
-        }}
-      />
-
-      <div
-        className="hero-grid-container"
-        style={{
-          width: '100%',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '2.5rem',
-          alignItems: 'center',
-          position: 'relative',
-          zIndex: 1
-        }}
-      >
-        {/* Left Column Text Info */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          {/* Top Capsule Badge */}
-          <div>
+      <div className="hero-editorial-grid">
+        {/* Left Editorial Typography & Personal Introduction */}
+        <div className="hero-copy-col">
+          {/* Editorial Eyebrow */}
+          <div className="hero-gsap-item">
             <span
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                padding: '0.4rem 1rem',
-                borderRadius: '99px',
-                background: 'rgba(220, 38, 38, 0.12)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                color: '#ef4444',
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase'
+                fontFamily: 'var(--font-code)',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                letterSpacing: '0.11em',
+                textTransform: 'uppercase',
+                color: 'var(--accent-text)',
               }}
             >
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#ef4444' }} />
-              {PERSONAL_INFO.badge}
+              <MapPin size={13} />
+              <span>{PERSONAL_INFO.location}</span>
             </span>
           </div>
 
-          {/* Headline Name */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <span className="hero-intro-font">
-              <Sparkles size={16} color="#ef4444" />
-              <span>{PERSONAL_INFO.headlineIntro}</span>
-            </span>
+          {/* Primary Name & Role */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+            <SplitText
+              as="h1"
+              text={PERSONAL_INFO.displayName}
+              splitType="chars"
+              trigger="mount"
+              delay={0.04}
+              stagger={0.022}
+              duration={0.58}
+              y={30}
+              style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: 'clamp(2.55rem, 5.6vw, 4.35rem)',
+                fontWeight: 800,
+                letterSpacing: '-0.032em',
+                lineHeight: 1.03,
+                color: 'var(--text-heading)',
+              }}
+            />
 
-            <h1 className="hero-title-font text-gradient-red" style={{ filter: 'drop-shadow(0 0 25px rgba(239, 68, 68, 0.25))' }}>
-              {PERSONAL_INFO.headlineName}
-            </h1>
+            <p
+              style={{
+                fontFamily: 'var(--font-code)',
+                fontSize: 'clamp(0.82rem, 1.3vw, 0.95rem)',
+                fontWeight: 600,
+                letterSpacing: '0.11em',
+                color: 'var(--accent-text)',
+                textTransform: 'uppercase',
+              }}
+            >
+              <DecryptedText text={PERSONAL_INFO.titleUpper} animateOn="mount" speed={20} />
+            </p>
           </div>
 
-          {/* Subheading */}
-          <p
+          {/* Tagline */}
+          <BlurText
+            as="p"
+            text={`“${PERSONAL_INFO.tagline}”`}
+            trigger="mount"
+            delay={0.14}
+            stagger={0.032}
+            duration={0.5}
             style={{
-              fontSize: '1.05rem',
-              color: 'var(--text-muted)',
-              lineHeight: 1.6,
-              maxWidth: '540px'
-            }}
-          >
-            {PERSONAL_INFO.subheading}
-          </p>
-
-          {/* Action Buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
-            <a href="#projects" className="btn-primary-red">
-              <span>View My Work</span>
-              <ArrowRight size={16} />
-            </a>
-
-            <a href="#contact" className="btn-outline-dark">
-              <span>Let's Connect</span>
-              <MessageSquare size={15} />
-            </a>
-
-            {onOpenTerminal && (
-              <button
-                onClick={onOpenTerminal}
-                className="btn-outline-dark"
-                style={{ borderColor: 'rgba(239, 68, 68, 0.3)', color: '#ef4444' }}
-              >
-                <Terminal size={15} />
-                <span>CLI Shell</span>
-              </button>
-            )}
-          </div>
-
-          {/* Code Snippet Box */}
-          <div
-            className="pop-card"
-            style={{
-              marginTop: '1rem',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border-color)',
-              borderRadius: '12px',
-              padding: '1rem 1.25rem',
-              fontFamily: 'var(--font-code)',
-              fontSize: '0.8rem',
-              color: 'var(--text-white)',
-              boxShadow: 'var(--card-shadow)'
-            }}
-          >
-            <div style={{ display: 'flex', gap: '6px', marginBottom: '0.6rem' }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ef4444' }} />
-              <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#eab308' }} />
-              <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#22c55e' }} />
-            </div>
-            <div>
-              <span style={{ color: '#ef4444' }}>const</span> <span style={{ color: 'var(--text-white)' }}>developer</span> = &#123;<br />
-              &nbsp;&nbsp;<span style={{ color: 'var(--text-muted)' }}>name:</span> <span style={{ color: '#ef4444' }}>'Ayush H Mane'</span>,<br />
-              &nbsp;&nbsp;<span style={{ color: 'var(--text-muted)' }}>role:</span> <span style={{ color: '#ef4444' }}>'Full-Stack Developer'</span>,<br />
-              &nbsp;&nbsp;<span style={{ color: 'var(--text-muted)' }}>education:</span> <span style={{ color: '#ef4444' }}>'B.E. in AI & ML'</span>,<br />
-              &nbsp;&nbsp;<span style={{ color: 'var(--text-muted)' }}>code:</span> <span style={{ color: '#16a34a' }}>'Clean • Scalable • Efficient'</span><br />
-              &#125;;
-            </div>
-          </div>
-        </div>
-
-        {/* Center Column - Portrait Container */}
-        <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
-          {/* Backdrop Glow */}
-          <div
-            style={{
-              position: 'absolute',
-              width: '90%',
-              height: '90%',
-              borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(239, 68, 68, 0.25) 0%, rgba(185, 28, 28, 0.08) 60%, transparent 80%)',
-              filter: 'blur(35px)',
-              zIndex: 0
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(1.1rem, 1.9vw, 1.38rem)',
+              fontWeight: 600,
+              color: 'var(--text-heading)',
+              lineHeight: 1.4,
+              letterSpacing: '-0.02em',
             }}
           />
 
-          {/* Portrait Container Box */}
-          <div
-            className="pop-image hero-portrait-card"
+          {/* Introduction Paragraph */}
+          <p
+            className="hero-gsap-item"
             style={{
-              position: 'relative',
-              zIndex: 1,
-              width: '100%',
-              maxWidth: '380px',
-              height: '520px',
-              borderRadius: '1.75rem',
-              overflow: 'hidden',
-              border: '2px solid rgba(239, 68, 68, 0.35)',
-              boxShadow: '0 20px 45px rgba(0, 0, 0, 0.15), 0 0 40px rgba(220, 38, 38, 0.18)',
-              background: 'var(--bg-card)'
+              fontSize: '0.99rem',
+              lineHeight: 1.76,
+              color: 'var(--text-muted)',
+              maxWidth: '590px',
             }}
           >
-            <img
-              src={PERSONAL_INFO.avatarImage}
-              alt={PERSONAL_INFO.name}
-              style={{
-                width: '100%',
-                height: '100%',
-                display: 'block',
-                objectFit: 'cover',
-                objectPosition: 'center 82%',
-                transform: 'scale(1.68)',
-                transformOrigin: 'center 80%'
-              }}
-            />
+            {PERSONAL_INFO.intro}
+          </p>
+
+          {/* Structured Supporting Academic & Location Metadata */}
+          <div className="hero-gsap-item hero-meta-strip">
+            <div>
+              <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.67rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
+                Degree &amp; Specialization
+              </div>
+              <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-heading)', marginTop: '0.18rem' }}>
+                {PERSONAL_INFO.education.degree}
+              </div>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.67rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
+                Institution &amp; University
+              </div>
+              <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-heading)', marginTop: '0.18rem' }}>
+                {PERSONAL_INFO.education.institution} · VTU
+              </div>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.67rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
+                Expected Graduation
+              </div>
+              <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-heading)', marginTop: '0.18rem' }}>
+                {PERSONAL_INFO.education.graduationYear} · CGPA {PERSONAL_INFO.education.cgpa}
+              </div>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.67rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
+                Leadership
+              </div>
+              <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--accent-text)', marginTop: '0.18rem' }}>
+                {PERSONAL_INFO.leadershipTitle}
+              </div>
+            </div>
           </div>
 
-          {/* Floating </> Red Badge */}
+          {/* Primary Actions */}
           <div
-            className="animate-float hero-floating-badge"
+            className="hero-gsap-item hero-cta-row"
             style={{
-              position: 'absolute',
-              bottom: '6%',
-              left: '-2%',
-              zIndex: 2,
-              background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #991b1b 100%)',
-              color: '#ffffff',
-              fontWeight: 800,
-              fontSize: '1.15rem',
-              padding: '0.65rem 1.1rem',
-              borderRadius: '14px',
-              boxShadow: '0 10px 25px rgba(220, 38, 38, 0.4)',
-              border: '1px solid rgba(255, 255, 255, 0.2)'
+              display: 'flex',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.7rem',
             }}
           >
-            &lt;/&gt;
+            <Magnet strength={6}>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => onNavigate('work')}
+              >
+                <span>Explore My Work</span>
+                <ArrowRight size={15} />
+              </button>
+            </Magnet>
+
+            <Magnet strength={5}>
+              <a
+                href={PERSONAL_INFO.cvUrl}
+                download="Ayush_H_Mane_Resume.pdf"
+                className="btn-secondary"
+              >
+                <Download size={15} />
+                <span>Download Resume</span>
+              </a>
+            </Magnet>
+
+            <Magnet strength={5}>
+              <a
+                href="#contact"
+                className="btn-secondary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
+              >
+                <Mail size={15} />
+                <span>Contact Me</span>
+              </a>
+            </Magnet>
+          </div>
+
+          {/* Quiet Social Strip + Scroll Indicator */}
+          <div
+            className="hero-gsap-item"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '1rem',
+              paddingTop: '0.35rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
+              <a
+                href={PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  fontSize: '0.84rem',
+                  fontWeight: 600,
+                  color: 'var(--text-heading)',
+                  textDecoration: 'none',
+                }}
+              >
+                <GithubIcon size={15} />
+                <span>GitHub</span>
+                <ArrowUpRight size={13} color="var(--accent-text)" />
+              </a>
+              <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  fontSize: '0.84rem',
+                  fontWeight: 600,
+                  color: 'var(--text-heading)',
+                  textDecoration: 'none',
+                }}
+              >
+                <LinkedinIcon size={15} />
+                <span>LinkedIn</span>
+                <ArrowUpRight size={13} color="var(--accent-text)" />
+              </a>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('work')}
+              className="btn-ghost"
+              style={{
+                padding: '0.35rem 0.6rem',
+                fontFamily: 'var(--font-code)',
+                fontSize: '0.72rem',
+                letterSpacing: '0.07em',
+                color: 'var(--text-muted)',
+              }}
+            >
+              <span>ENTER THE PORTALS</span>
+              <ArrowDown size={13} />
+            </button>
           </div>
         </div>
 
-        {/* Right Column Real Stats Ribbon */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          {PERSONAL_INFO.heroStats.map((stat, idx) => (
-            <div
-              key={idx}
-              className="glass-card pop-card"
-              style={{
-                padding: '1.25rem 1.5rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '1.25rem',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              <div
-                style={{
-                  fontSize: '2.2rem',
-                  fontWeight: 900,
-                  color: '#ef4444',
-                  lineHeight: 1
-                }}
-              >
-                {stat.value}
-              </div>
-              <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 500, lineHeight: 1.3 }}>
-                {stat.label}
-              </div>
-            </div>
-          ))}
+        {/* Right Column: Large Frameless Transparent Portrait Cutout */}
+        <div className="hero-portrait-col">
+          <img
+            src={PERSONAL_INFO.avatarImage}
+            alt="Ayush H Mane — Software Engineer with AI Specialization"
+            decoding="async"
+            className="hero-portrait-cutout"
+          />
         </div>
       </div>
     </section>

@@ -1,8 +1,14 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Terminal as TerminalIcon, X, Sparkles } from 'lucide-react';
-import confetti from 'canvas-confetti';
-import { PERSONAL_INFO, PROJECTS, REAL_CERTIFICATIONS, JOURNEY_MILESTONES } from '../data/portfolioData';
-import { CyberHackerGame } from './CyberHackerGame';
+import React, { useEffect, useRef, useState } from 'react';
+import { Terminal as TerminalIcon, X } from 'lucide-react';
+import { lockSmoothScroll, unlockSmoothScroll } from '../utils/smoothScroll';
+import {
+  EXPERIENCE_ITEMS,
+  FEATURED_PROJECTS,
+  LEADERSHIP_PROFILE,
+  PERSONAL_INFO,
+  REAL_CERTIFICATIONS,
+  SKILL_CATEGORIES,
+} from '../data/portfolioData';
 
 interface InteractiveTerminalProps {
   isOpen: boolean;
@@ -11,7 +17,7 @@ interface InteractiveTerminalProps {
 
 interface OutputLine {
   id: string;
-  type: 'input' | 'output' | 'error' | 'success';
+  type: 'input' | 'output' | 'error';
   content: React.ReactNode;
 }
 
@@ -23,22 +29,34 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
       type: 'output',
       content: (
         <div>
-          <span style={{ color: '#ef4444', fontWeight: 'bold' }}>Ayush Mane CLI Shell [v3.5.0-crimson-os]</span>
+          <span style={{ color: '#60a5fa', fontWeight: 700 }}>
+            Ayush H Mane — Interactive Developer CLI
+          </span>
           <br />
-          Type <span style={{ color: '#ef4444', fontWeight: 'bold' }}>'help'</span> for commands, <span style={{ color: 'var(--text-white)', fontWeight: 'bold' }}>'education'</span> for schooling, <span style={{ color: '#ef4444', fontWeight: 'bold' }}>'journey'</span> for milestones, or <span style={{ color: '#ef4444', fontWeight: 'bold' }}>'certifications'</span> for all 13 credentials.
+          Type <strong style={{ color: '#f8fafc' }}>help</strong> to see available commands (
+          <code>whoami</code>, <code>projects</code>, <code>skills</code>, <code>experience</code>,{' '}
+          <code>leadership</code>, <code>education</code>, <code>contact</code>, <code>resume</code>).
         </div>
-      )
-    }
+      ),
+    },
   ]);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    lockSmoothScroll();
+    window.addEventListener('keydown', onKeyDown);
+    setTimeout(() => inputRef.current?.focus(), 80);
+    return () => {
+      unlockSmoothScroll();
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -46,422 +64,342 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
 
   if (!isOpen) return null;
 
-  const triggerConfetti = () => {
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
-  };
-
   const handleCommandSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const cmd = inputVal.trim().toLowerCase();
     if (!cmd) return;
 
-    const newHistory: OutputLine[] = [
+    if (cmd === 'clear') {
+      setHistory([]);
+      setInputVal('');
+      return;
+    }
+
+    const next: OutputLine[] = [
       ...history,
-      { id: Math.random().toString(), type: 'input', content: `ayush@portfolio:~$ ${inputVal}` }
+      { id: `${Date.now()}-in`, type: 'input', content: `ayush@portfolio:~$ ${inputVal}` },
     ];
 
     switch (cmd) {
       case 'help':
-        newHistory.push({
-          id: Math.random().toString(),
+        next.push({
+          id: `${Date.now()}-out`,
           type: 'output',
           content: (
-            <div style={{ display: 'grid', gap: '6px', margin: '4px 0', fontFamily: 'var(--font-code)' }}>
-              <div><strong style={{ color: '#ef4444' }}>whoami</strong> — Print Ayush H Mane's bio & background</div>
-              <div><strong style={{ color: '#ef4444' }}>education</strong> — View B.E. (CGPA 7.0), PUC (82.32%) & SSLC (88.32%)</div>
-              <div><strong style={{ color: '#ef4444' }}>experience</strong> — View AI internship at GlowLogics (Sep 2025 - Dec 2025)</div>
-              <div><strong style={{ color: '#ef4444' }}>journey</strong> — Display full timeline & 2024 Theatre milestone</div>
-              <div><strong style={{ color: '#ef4444' }}>skills</strong> — Display technical stack & proficiency matrix</div>
-              <div><strong style={{ color: '#ef4444' }}>projects</strong> — List featured software monorepos (VTON, Toxicity, Threat ML)</div>
-              <div><strong style={{ color: '#ef4444' }}>certifications</strong> — Display all 13 Coursera & LinkedIn Learning certificates</div>
-              <div><strong style={{ color: '#ef4444' }}>leadership</strong> — View campus leadership & Utkarsh Theatre awards</div>
-              <div><strong style={{ color: '#ef4444' }}>socials</strong> — Instagram, WhatsApp, LinkedIn & GitHub links</div>
-              <div><strong style={{ color: '#ef4444' }}>contact</strong> — Show email, phone & location</div>
-              <div><strong style={{ color: '#ef4444' }}>resume</strong> — Download official resume PDF</div>
-              <div><strong style={{ color: '#ef4444' }}>hire</strong> — Run automated hiring script 🎉</div>
-              <div><strong style={{ color: '#ef4444' }}>hack</strong> — Launch Firewall Decryption Mini-Game 👾</div>
-              <div><strong style={{ color: '#ef4444' }}>confetti</strong> — Deploy celebratory particles</div>
-              <div><strong style={{ color: '#ef4444' }}>clear</strong> — Clear terminal screen</div>
+            <div style={{ display: 'grid', gap: '4px' }}>
+              <div><strong style={{ color: '#60a5fa' }}>whoami</strong> — Profile summary &amp; focus</div>
+              <div><strong style={{ color: '#60a5fa' }}>skills</strong> — 10 technical skill categories</div>
+              <div><strong style={{ color: '#60a5fa' }}>projects</strong> — Featured software &amp; AI projects</div>
+              <div><strong style={{ color: '#60a5fa' }}>experience</strong> — Internship &amp; freelance work</div>
+              <div><strong style={{ color: '#60a5fa' }}>leadership</strong> — Acharya Kannada Vedike leadership</div>
+              <div><strong style={{ color: '#60a5fa' }}>education</strong> — B.E. AI &amp; ML (VTU, CGPA 7.35)</div>
+              <div><strong style={{ color: '#60a5fa' }}>certifications</strong> — Verified credentials</div>
+              <div><strong style={{ color: '#60a5fa' }}>contact</strong> — Email, GitHub, LinkedIn &amp; location</div>
+              <div><strong style={{ color: '#60a5fa' }}>resume</strong> — Open resume PDF</div>
+              <div><strong style={{ color: '#60a5fa' }}>clear</strong> — Clear terminal</div>
             </div>
-          )
-        });
-        break;
-
-      case 'hack':
-      case 'game':
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'output',
-          content: <CyberHackerGame onWin={() => triggerConfetti()} />
+          ),
         });
         break;
 
       case 'whoami':
       case 'about':
-      case 'bio':
-        newHistory.push({
-          id: Math.random().toString(),
+        next.push({
+          id: `${Date.now()}-out`,
           type: 'output',
           content: (
-            <div>
-              <p style={{ color: 'var(--text-white)', fontWeight: 700 }}>{PERSONAL_INFO.name} — Full-Stack Developer & AI Engineer</p>
-              <p style={{ color: 'var(--text-muted)', marginTop: '4px' }}>{PERSONAL_INFO.aboutBio.join(' ')}</p>
-              <p style={{ color: '#ef4444', marginTop: '6px', fontSize: '0.825rem', fontFamily: 'var(--font-code)' }}>
-                College: {PERSONAL_INFO.education.institution} | B.E. CGPA: {PERSONAL_INFO.education.cgpa}
-              </p>
-            </div>
-          )
-        });
-        break;
-
-      case 'education':
-      case 'edu':
-      case 'schooling':
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'output',
-          content: (
-            <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.85rem', display: 'grid', gap: '8px' }}>
-              <div>
-                <span style={{ color: '#ef4444', fontWeight: 'bold' }}>🎓 1. Undergraduate Degree (B.E.):</span> Acharya Institute of Technology, Bengaluru (2023 – 2027)
-                <br />
-                <span style={{ color: 'var(--text-white)' }}>B.E. in Artificial Intelligence & Machine Learning | CGPA: {PERSONAL_INFO.education.cgpa}</span>
+            <div style={{ display: 'grid', gap: '6px' }}>
+              <div style={{ color: '#f8fafc', fontWeight: 700 }}>
+                {PERSONAL_INFO.displayName} — {PERSONAL_INFO.title}
               </div>
-              <div>
-                <span style={{ color: '#ef4444', fontWeight: 'bold' }}>🏫 2. Senior Secondary (PUC 12th Grade):</span> S.A.V Composite PU College (2021 – 2023)
-                <br />
-                <span style={{ color: 'var(--text-white)' }}>PCMB Science Stream | Score: 82.32%</span>
-              </div>
-              <div>
-                <span style={{ color: '#ef4444', fontWeight: 'bold' }}>🏫 3. Secondary School (SSLC 10th Grade):</span> St. Dominic's High School (2020 – 2021)
-                <br />
-                <span style={{ color: 'var(--text-white)' }}>SSLC High Schooling | Score: 88.32%</span>
+              <div>{PERSONAL_INFO.tagline}</div>
+              <div style={{ color: '#94a3b8' }}>
+                {PERSONAL_INFO.location} · {PERSONAL_INFO.education.institution} (CGPA {PERSONAL_INFO.education.cgpa})
               </div>
             </div>
-          )
-        });
-        break;
-
-      case 'experience':
-      case 'exp':
-      case 'internship':
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'output',
-          content: (
-            <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.85rem' }}>
-              <div style={{ color: '#ef4444', fontWeight: 'bold' }}>💼 GlowLogics Solutions Pvt. Ltd. — AI Intern</div>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Bengaluru, Karnataka, India (Sep 2025 – Dec 2025)</div>
-              <div style={{ marginTop: '4px' }}>• Developed AI/ML solutions using Python-based machine learning frameworks.</div>
-              <div>• Performed data preprocessing, feature engineering, model evaluation, and hyperparameter optimization.</div>
-              <div>• Collaborated on real-world AI software integration and backend REST API data workflows.</div>
-            </div>
-          )
-        });
-        break;
-
-      case 'journey':
-      case 'milestones':
-      case 'timeline':
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'output',
-          content: (
-            <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.85rem', display: 'grid', gap: '6px' }}>
-              {JOURNEY_MILESTONES.map((m, idx) => (
-                <div key={idx}>
-                  <span style={{ color: '#ef4444', fontWeight: 'bold' }}>[{m.year}]</span> — {m.description}
-                </div>
-              ))}
-            </div>
-          )
-        });
-        break;
-
-      case 'leadership':
-      case 'activities':
-      case 'theatre':
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'output',
-          content: (
-            <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.85rem' }}>
-              <div style={{ color: '#ef4444', marginBottom: '4px' }}>• <strong>Utkarsh-Abhinaya Theatre Club (Joined 2024):</strong> National & State-Level Winner</div>
-              <div style={{ color: 'var(--text-white)', marginBottom: '4px' }}>• <strong>Acharya Kannada Vedike:</strong> Head of Promotions & Content</div>
-              <div style={{ color: '#ef4444' }}>• <strong>Srishti 2026 Innovation Exchange:</strong> Events Coordinator</div>
-            </div>
-          )
-        });
-        break;
-
-      case 'socials':
-      case 'social':
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'success',
-          content: (
-            <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.85rem' }}>
-              <div>📷 Instagram: <a href={PERSONAL_INFO.instagram} target="_blank" rel="noreferrer" style={{ color: '#ef4444' }}>@ayush_h_mane</a></div>
-              <div>💬 WhatsApp: <a href={PERSONAL_INFO.whatsapp} target="_blank" rel="noreferrer" style={{ color: '#ef4444' }}>{PERSONAL_INFO.phone}</a></div>
-              <div>💼 LinkedIn: <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" style={{ color: '#ef4444' }}>linkedin.com/in/ayush-h-mane</a></div>
-              <div>🐙 GitHub: <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" style={{ color: '#ef4444' }}>github.com/ayush-h-mane</a></div>
-            </div>
-          )
-        });
-        break;
-
-      case 'resume':
-      case 'cv':
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'success',
-          content: (
-            <div style={{ fontFamily: 'var(--font-code)' }}>
-              📄 Opening official Resume... <a href="/Ayush_H_Mane_Resume.pdf" download target="_blank" style={{ color: '#ef4444', textDecoration: 'underline' }}>Download Ayush_H_Mane_Resume.pdf</a>
-            </div>
-          )
-        });
-        window.open('/Ayush_H_Mane_Resume.pdf', '_blank');
-        break;
-
-      case 'hire':
-      case 'sudo hire':
-        triggerConfetti();
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'success',
-          content: (
-            <div style={{ fontFamily: 'var(--font-code)' }}>
-              🚀 [SUCCESS] Executed `hire_developer.sh`!
-              <br />
-              Candidate: <strong>Ayush H Mane</strong> (AI/ML & Full-Stack Engineer)
-              <br />
-              Status: <span style={{ color: '#ef4444', fontWeight: 'bold' }}>OFFER EXTENDED & ACCEPTED! 🎉</span>
-            </div>
-          )
+          ),
         });
         break;
 
       case 'skills':
-        newHistory.push({
-          id: Math.random().toString(),
+        next.push({
+          id: `${Date.now()}-out`,
           type: 'output',
           content: (
-            <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.85rem' }}>
-              <div style={{ color: '#ef4444' }}>[Languages] Python, JavaScript (ES6+), SQL, C</div>
-              <div style={{ color: 'var(--text-white)' }}>[Frontend] React.js, Next.js, HTML5, CSS3, Bootstrap</div>
-              <div style={{ color: '#ef4444' }}>[Backend] FastAPI, Node.js, Express.js, REST APIs</div>
-              <div style={{ color: 'var(--text-white)' }}>[AI/ML/Vision] PyTorch, TensorFlow, Scikit-learn, OpenCV, MediaPipe, Pandas, NumPy</div>
-              <div style={{ color: '#ef4444' }}>[DevOps & Tools] Docker, Git, GitHub, VS Code, Vercel, Tableau, Power BI</div>
+            <div style={{ display: 'grid', gap: '4px' }}>
+              {SKILL_CATEGORIES.map((cat) => (
+                <div key={cat.id}>
+                  <span style={{ color: '#60a5fa', fontWeight: 600 }}>[{cat.title}]</span>{' '}
+                  {cat.skills.map((s) => s.name).join(', ')}
+                </div>
+              ))}
             </div>
-          )
+          ),
         });
         break;
 
       case 'projects':
-        newHistory.push({
-          id: Math.random().toString(),
+        next.push({
+          id: `${Date.now()}-out`,
           type: 'output',
           content: (
-            <div>
-              {PROJECTS.map((p) => (
-                <div key={p.id} style={{ marginBottom: '10px', fontFamily: 'var(--font-code)' }}>
-                  <span style={{ color: '#ef4444', fontWeight: 'bold' }}>• {p.title}</span> — {p.subtitle}
-                  <br />
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Tech: {p.technologies.join(', ')}</span>
+            <div style={{ display: 'grid', gap: '8px' }}>
+              {FEATURED_PROJECTS.map((p, i) => (
+                <div key={p.id}>
+                  <span style={{ color: '#60a5fa', fontWeight: 700 }}>
+                    {i + 1}. {p.title}
+                  </span>{' '}
+                  <span style={{ color: p.status === 'IN DEVELOPMENT' ? '#fbbf24' : '#34d399' }}>
+                    [{p.status}]
+                  </span>
+                  <div style={{ color: '#94a3b8', fontSize: '0.78rem' }}>
+                    {p.technologies.join(' · ')}
+                  </div>
                 </div>
               ))}
             </div>
-          )
+          ),
+        });
+        break;
+
+      case 'experience':
+        next.push({
+          id: `${Date.now()}-out`,
+          type: 'output',
+          content: (
+            <div style={{ display: 'grid', gap: '8px' }}>
+              {EXPERIENCE_ITEMS.map((exp) => (
+                <div key={exp.id}>
+                  <div style={{ color: '#60a5fa', fontWeight: 700 }}>
+                    {exp.role} — {exp.company} ({exp.period})
+                  </div>
+                  {exp.bullets.map((b) => (
+                    <div key={b} style={{ color: '#cbd5e1' }}>
+                      • {b}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ),
+        });
+        break;
+
+      case 'leadership':
+        next.push({
+          id: `${Date.now()}-out`,
+          type: 'output',
+          content: (
+            <div style={{ display: 'grid', gap: '4px' }}>
+              <div style={{ color: '#60a5fa', fontWeight: 700 }}>
+                {LEADERSHIP_PROFILE.position} — {LEADERSHIP_PROFILE.institution}
+              </div>
+              {LEADERSHIP_PROFILE.contributions.map((b) => (
+                <div key={b}>• {b}</div>
+              ))}
+            </div>
+          ),
+        });
+        break;
+
+      case 'education':
+        next.push({
+          id: `${Date.now()}-out`,
+          type: 'output',
+          content: (
+            <div style={{ display: 'grid', gap: '4px' }}>
+              <div style={{ color: '#60a5fa', fontWeight: 700 }}>{PERSONAL_INFO.education.degree}</div>
+              <div>{PERSONAL_INFO.education.institution}</div>
+              <div>{PERSONAL_INFO.education.university}</div>
+              <div>
+                {PERSONAL_INFO.education.period} · CGPA: {PERSONAL_INFO.education.cgpa}
+              </div>
+            </div>
+          ),
         });
         break;
 
       case 'certifications':
       case 'certs':
-        newHistory.push({
-          id: Math.random().toString(),
+        next.push({
+          id: `${Date.now()}-out`,
           type: 'output',
           content: (
-            <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.825rem', display: 'grid', gap: '4px' }}>
-              <div style={{ color: '#ef4444', fontWeight: 'bold', marginBottom: '4px' }}>🏆 13 Verified Professional Credentials:</div>
+            <div style={{ display: 'grid', gap: '4px' }}>
               {REAL_CERTIFICATIONS.map((c, idx) => (
-                <div key={idx}>
-                  {idx + 1}. 📜 <strong>{c.title}</strong> — <span style={{ color: 'var(--text-muted)' }}>{c.issuer}</span>
+                <div key={c.title}>
+                  {idx + 1}. <strong style={{ color: '#f8fafc' }}>{c.title}</strong> — {c.issuer}
+                  {c.duration ? ` (${c.duration})` : ''}
                 </div>
               ))}
             </div>
-          )
+          ),
         });
         break;
 
       case 'contact':
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'success',
+        next.push({
+          id: `${Date.now()}-out`,
+          type: 'output',
           content: (
-            <div style={{ fontFamily: 'var(--font-code)' }}>
-              <div>Email: <a href={`mailto:${PERSONAL_INFO.email}`} style={{ color: '#ef4444' }}>{PERSONAL_INFO.email}</a></div>
-              <div>Phone: <span style={{ color: 'var(--text-white)' }}>{PERSONAL_INFO.phone}</span></div>
-              <div>WhatsApp: <a href={PERSONAL_INFO.whatsapp} target="_blank" rel="noreferrer" style={{ color: '#ef4444' }}>{PERSONAL_INFO.phone}</a></div>
-              <div>Instagram: <a href={PERSONAL_INFO.instagram} target="_blank" rel="noreferrer" style={{ color: '#ef4444' }}>@ayush_h_mane</a></div>
-              <div>Location: <span style={{ color: 'var(--text-white)' }}>{PERSONAL_INFO.location}</span></div>
-              <div>GitHub: <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" style={{ color: '#ef4444' }}>{PERSONAL_INFO.github}</a></div>
-              <div>LinkedIn: <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" style={{ color: '#ef4444' }}>{PERSONAL_INFO.linkedin}</a></div>
+            <div style={{ display: 'grid', gap: '4px' }}>
+              <div>Email: <a href={`mailto:${PERSONAL_INFO.email}`} style={{ color: '#60a5fa' }}>{PERSONAL_INFO.email}</a></div>
+              <div>GitHub: <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" style={{ color: '#60a5fa' }}>{PERSONAL_INFO.github}</a></div>
+              <div>LinkedIn: <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: '#60a5fa' }}>{PERSONAL_INFO.linkedin}</a></div>
+              <div>Location: {PERSONAL_INFO.location}</div>
             </div>
-          )
+          ),
         });
         break;
 
-      case 'confetti':
-        triggerConfetti();
-        newHistory.push({
-          id: Math.random().toString(),
-          type: 'success',
-          content: '🎉 Confetti deployed successfully!'
+      case 'resume':
+      case 'cv':
+        window.open(PERSONAL_INFO.cvUrl, '_blank', 'noopener,noreferrer');
+        next.push({
+          id: `${Date.now()}-out`,
+          type: 'output',
+          content: (
+            <div>
+              Opening resume PDF:{' '}
+              <a
+                href={PERSONAL_INFO.cvUrl}
+                download="Ayush_H_Mane_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#60a5fa', textDecoration: 'underline' }}
+              >
+                Ayush_H_Mane_Resume.pdf
+              </a>
+            </div>
+          ),
         });
         break;
-
-      case 'clear':
-        setHistory([]);
-        setInputVal('');
-        return;
 
       default:
-        newHistory.push({
-          id: Math.random().toString(),
+        next.push({
+          id: `${Date.now()}-err`,
           type: 'error',
-          content: `Command not found: '${inputVal}'. Type 'help' for available commands.`
+          content: `Command not found: '${inputVal}'. Type 'help' to see available commands.`,
         });
         break;
     }
 
-    setHistory(newHistory);
+    setHistory(next);
     setInputVal('');
   };
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Developer CLI Terminal"
+      onClick={onClose}
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 250,
+        zIndex: 240,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '20px',
-        background: 'rgba(8, 6, 7, 0.75)',
-        backdropFilter: 'blur(20px)'
+        padding: '1.25rem',
+        background: 'rgba(15, 23, 42, 0.65)',
+        backdropFilter: 'blur(8px)',
       }}
-      onClick={onClose}
     >
       <div
+        onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
-          maxWidth: '780px',
-          height: '540px',
-          maxHeight: 'calc(100vh - 32px)',
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-color)',
-          borderRadius: '1rem',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.35)',
+          maxWidth: '720px',
+          height: 'min(520px, 85vh)',
+          borderRadius: '16px',
+          background: '#0b1120',
+          border: '1px solid rgba(148, 163, 184, 0.24)',
+          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.5)',
           display: 'flex',
           flexDirection: 'column',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          color: '#e2e8f0',
+          fontFamily: 'var(--font-code)',
         }}
-        onClick={(e) => e.stopPropagation()}
       >
-        {/* Terminal Header */}
+        {/* Terminal Title Bar */}
         <div
           style={{
-            background: 'rgba(220, 38, 38, 0.08)',
-            padding: '12px 20px',
+            padding: '0.75rem 1rem',
+            background: '#111827',
+            borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid var(--border-color)'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <TerminalIcon size={18} color="#ef4444" />
-            <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.85rem', color: '#ef4444', fontWeight: 700 }}>
-              ayush@portfolio ~ terminal
-            </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', fontSize: '0.8rem', color: '#94a3b8' }}>
+            <TerminalIcon size={15} color="#60a5fa" />
+            <span>ayush@portfolio — cli</span>
           </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <button
-              onClick={triggerConfetti}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: '#ef4444',
-                cursor: 'pointer',
-                fontSize: '0.8rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                fontFamily: 'var(--font-code)',
-                fontWeight: 600
-              }}
-            >
-              <Sparkles size={14} /> Confetti
-            </button>
-            <button
-              onClick={onClose}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              <X size={18} />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close terminal"
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: '#94a3b8',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              padding: '4px',
+            }}
+          >
+            <X size={17} />
+          </button>
         </div>
 
-        {/* Output Screen */}
+        {/* Output History */}
         <div
+          data-lenis-prevent
           style={{
             flex: 1,
-            padding: '20px',
+            padding: '1rem 1.2rem',
             overflowY: 'auto',
+            fontSize: '0.82rem',
+            lineHeight: 1.65,
             display: 'flex',
             flexDirection: 'column',
-            gap: '12px',
-            background: 'var(--bg-dark)',
-            fontFamily: 'var(--font-code)',
-            fontSize: '0.875rem'
+            gap: '0.75rem',
           }}
         >
           {history.map((line) => (
-            <div key={line.id}>
-              {line.type === 'input' && <div style={{ color: '#ef4444', fontWeight: 700 }}>{line.content}</div>}
-              {line.type === 'output' && <div style={{ color: 'var(--text-primary)' }}>{line.content}</div>}
-              {line.type === 'error' && <div style={{ color: '#ef4444' }}>{line.content}</div>}
-              {line.type === 'success' && <div style={{ color: '#16a34a' }}>{line.content}</div>}
+            <div
+              key={line.id}
+              style={{
+                color:
+                  line.type === 'input'
+                    ? '#93c5fd'
+                    : line.type === 'error'
+                      ? '#fca5a5'
+                      : '#cbd5e1',
+              }}
+            >
+              {line.content}
             </div>
           ))}
           <div ref={bottomRef} />
         </div>
 
-        {/* Input Prompt Bar */}
+        {/* Prompt Input */}
         <form
           onSubmit={handleCommandSubmit}
           style={{
-            padding: '12px 20px',
-            background: 'var(--bg-card)',
-            borderTop: '1px solid var(--border-color)',
+            padding: '0.75rem 1.2rem',
+            borderTop: '1px solid rgba(148, 163, 184, 0.16)',
+            background: '#111827',
             display: 'flex',
             alignItems: 'center',
-            gap: '10px'
+            gap: '0.5rem',
           }}
         >
-          <span style={{ color: '#ef4444', fontFamily: 'var(--font-code)', fontWeight: 'bold' }}>
+          <span style={{ color: '#60a5fa', fontSize: '0.82rem', fontWeight: 600 }}>
             ayush@portfolio:~$
           </span>
           <input
@@ -469,15 +407,16 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
             type="text"
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
-            placeholder="Type 'help', 'education', 'journey', 'experience', 'certifications', 'hire'..."
+            placeholder="Type a command (e.g. help, projects, skills)..."
+            aria-label="Terminal command input"
             style={{
               flex: 1,
               background: 'transparent',
               border: 'none',
-              color: 'var(--text-white)',
               outline: 'none',
+              color: '#f8fafc',
+              fontSize: '0.82rem',
               fontFamily: 'var(--font-code)',
-              fontSize: '0.875rem'
             }}
           />
         </form>
