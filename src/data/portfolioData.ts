@@ -561,6 +561,48 @@ export const LEADERSHIP_PROFILE: LeadershipRole = {
     'Volunteer coordination, registration operations, and administrative execution.',
     'Karnataka Rajyotsava and institutional cultural event initiatives.',
   ],
+  activities: [
+    {
+      id: 'act-akv-member',
+      index: '01',
+      period: 'Since 2023',
+      title: 'Active Member — Acharya Kannada Vedike',
+      organization: 'Acharya Institute of Technology',
+      description:
+        'Active member of Acharya Kannada Vedike since 2023, consistently contributing to campus cultural programs, language heritage events, and community initiatives.',
+      icon: 'users',
+    },
+    {
+      id: 'act-theatre-artist',
+      index: '02',
+      period: '2024 – 2026',
+      title: 'Theatre Artist — State & National Competitions',
+      organization: 'Stage & Performing Arts',
+      description:
+        'Performed as a theatre artist from 2024 to 2026, representing the institution and participating in both State and National level competitions.',
+      icon: 'theater',
+    },
+    {
+      id: 'act-shristi-2025',
+      index: '03',
+      period: '2025',
+      title: 'Student Coordinator — Shristi Innovation Exchange',
+      organization: 'Yuvaka Sangha · Acharya Institute of Technology',
+      description:
+        'Served as Student Coordinator for the Shristi Innovation Exchange held by Yuvaka Sangha at Acharya Institute of Technology in 2025.',
+      icon: 'coordinator',
+    },
+    {
+      id: 'act-event-management',
+      index: '04',
+      period: 'College Fests & Operations',
+      title: 'Active Fest Volunteer & Event Management',
+      organization: 'Campus Cultural & Technical Fests',
+      description:
+        'Active volunteer across numerous college fests with proven eligibility and hands-on experience in planning, coordinating, and managing institutional events.',
+      icon: 'events',
+    },
+  ],
   gallery: [
     {
       id: 'akv-emblem',

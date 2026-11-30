@@ -4,6 +4,7 @@ import { DISCIPLINE_DOORS, PERSONAL_INFO } from '../data/portfolioData';
 import type { DisciplineDoorId, NavSection } from '../types/portfolio';
 import { scrollToSection } from '../utils/smoothScroll';
 import { GithubIcon, LinkedinIcon } from './Icons';
+import { ScrollReveal } from './ScrollReveal';
 
 interface FooterProps {
   onNavigate?: (section: NavSection) => void;
@@ -12,8 +13,8 @@ interface FooterProps {
 
 const FOOTER_NAV: { label: string; id: NavSection }[] = [
   { label: 'Home', id: 'home' },
-  { label: 'Work', id: 'work' },
   { label: 'About', id: 'about' },
+  { label: 'Work', id: 'work' },
   { label: 'Experience', id: 'experience' },
   { label: 'Leadership', id: 'leadership' },
   { label: 'Contact', id: 'contact' },
@@ -48,17 +49,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectDoor }) => {
         }}
       >
         {/* Top Editorial Closing Banner */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '2rem',
-            paddingBottom: '2.75rem',
-            borderBottom: '1px solid var(--footer-border)',
-          }}
-        >
+        <ScrollReveal delay={60} duration={1.18} distance={28} start="top 95%">
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '2rem',
+              paddingBottom: '2.75rem',
+              borderBottom: '1px solid var(--footer-border)',
+            }}
+          >
           <div style={{ maxWidth: '640px' }}>
             <div
               style={{
@@ -131,15 +133,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectDoor }) => {
             </a>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Structured Footer Columns */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: '2rem',
-          }}
-        >
+        <ScrollReveal delay={160} duration={1.18} distance={26} start="top 97%">
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gap: '2rem',
+            }}
+          >
           {/* Navigation */}
           <div>
             <h3 style={{ fontFamily: 'var(--font-code)', fontSize: '0.7rem', letterSpacing: '0.13em', textTransform: 'uppercase', color: 'var(--footer-muted)', marginBottom: '0.9rem' }}>
@@ -219,6 +223,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectDoor }) => {
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Bottom Copyright & Back to Top */}
         <div

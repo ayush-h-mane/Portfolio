@@ -68,7 +68,7 @@ export function scrollToSection(
     activeLenis.scrollTo(target, {
       offset: typeof target === 'number' ? 0 : offset,
       immediate,
-      duration: immediate ? 0 : 1.15,
+      duration: immediate ? 0 : 1.38,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
     return;
@@ -110,11 +110,11 @@ export function useLenisGsap(
     }
 
     const lenis = new Lenis({
-      lerp: 0.09,
+      lerp: 0.068,
       smoothWheel: true,
       syncTouch: false,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 0.88,
+      touchMultiplier: 1.25,
       autoRaf: false,
     });
 

@@ -21,8 +21,8 @@ export const BlurText: React.FC<BlurTextProps> = ({
   as: Tag = 'p',
   trigger = 'scroll',
   delay = 0,
-  stagger = 0.04,
-  duration = 0.65,
+  stagger = 0.055,
+  duration = 1.05,
   className = '',
   style,
 }) => {
@@ -43,21 +43,22 @@ export const BlurText: React.FC<BlurTextProps> = ({
         duration,
         delay,
         stagger,
-        ease: 'power2.out',
+        ease: 'expo.out',
         clearProps: 'filter,transform',
       };
 
       if (trigger === 'scroll') {
         toVars.scrollTrigger = {
           trigger: el,
-          start: 'top 93%',
+          start: 'top 87%',
           once: true,
+          fastScrollEnd: true,
         };
       }
 
       gsap.fromTo(
         words,
-        { opacity: 0, y: 12, filter: 'blur(7px)' },
+        { opacity: 0, y: 16, filter: 'blur(8px)' },
         toVars
       );
     }, el);

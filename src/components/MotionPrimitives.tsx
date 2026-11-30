@@ -63,10 +63,10 @@ export const DesktopPointerHalo: React.FC = () => {
     const labelEl = labelRef.current;
     if (!ring || !badge || !labelEl) return;
 
-    const quickRingX = gsap.quickTo(ring, 'x', { duration: 0.22, ease: 'power3.out' });
-    const quickRingY = gsap.quickTo(ring, 'y', { duration: 0.22, ease: 'power3.out' });
-    const quickBadgeX = gsap.quickTo(badge, 'x', { duration: 0.26, ease: 'power3.out' });
-    const quickBadgeY = gsap.quickTo(badge, 'y', { duration: 0.26, ease: 'power3.out' });
+    const quickRingX = gsap.quickTo(ring, 'x', { duration: 0.36, ease: 'expo.out' });
+    const quickRingY = gsap.quickTo(ring, 'y', { duration: 0.36, ease: 'expo.out' });
+    const quickBadgeX = gsap.quickTo(badge, 'x', { duration: 0.44, ease: 'expo.out' });
+    const quickBadgeY = gsap.quickTo(badge, 'y', { duration: 0.44, ease: 'expo.out' });
 
     let visible = false;
     let currentLabel = '';

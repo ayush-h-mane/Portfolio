@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, MoveHorizontal } from 'lucide-reac
 import { DISCIPLINE_DOORS } from '../data/portfolioData';
 import type { DisciplineDoor, DisciplineDoorId } from '../types/portfolio';
 import { gsap, prefersReducedMotion } from '../utils/smoothScroll';
+import { ScrollReveal } from './ScrollReveal';
 import { DecryptedText, SplitText } from './reactbits';
 
 interface DoorWallSectionProps {
@@ -39,18 +40,19 @@ export const DoorWallSection: React.FC<DoorWallSectionProps> = ({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.arch-door-unit',
-        { opacity: 0, y: 26 },
+        { opacity: 0, y: 44 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.66,
-          stagger: 0.08,
-          ease: 'power3.out',
+          duration: 1.22,
+          stagger: 0.14,
+          ease: 'expo.out',
           clearProps: 'transform',
           scrollTrigger: {
-            trigger: el,
-            start: 'top 86%',
+            trigger: '.door-wall-track',
+            start: 'top 84%',
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
@@ -190,19 +192,22 @@ export const DoorWallSection: React.FC<DoorWallSectionProps> = ({
         >
           <div>
             <div className="section-kicker">
-              <DecryptedText text="01 · Interactive Discipline Portals" animateOn="view" />
+              <DecryptedText text="02 · Interactive Discipline Portals" animateOn="view" />
             </div>
             <SplitText
               as="h2"
               text="MY WORK, ONE PORTAL PER DISCIPLINE."
               className="section-heading"
               splitType="words"
-              stagger={0.04}
+              stagger={0.068}
+              duration={1.15}
             />
-            <p className="section-subtitle">
-              Explore the technologies, systems and products I&apos;ve built. Hover a portal to
-              preview its discipline, or select a door to open its engineering gallery.
-            </p>
+            <ScrollReveal delay={140} duration={1.12} distance={24}>
+              <p className="section-subtitle">
+                Explore the technologies, systems and products I&apos;ve built. Hover a portal to
+                preview its discipline, or select a door to open its engineering gallery.
+              </p>
+            </ScrollReveal>
           </div>
 
           {/* Wall Controls (Works smoothly across desktop, tablet, and mobile) */}
@@ -381,67 +386,69 @@ export const DoorWallSection: React.FC<DoorWallSectionProps> = ({
         className="editorial-container"
         style={{ paddingTop: '1.75rem', paddingBottom: '3.25rem' }}
       >
-        <div
-          className="editorial-surface"
-          style={{
-            padding: '1.5rem 1.75rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '1.5rem',
-          }}
-        >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', maxWidth: '640px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <span
-                style={{
-                  fontFamily: 'var(--font-code)',
-                  fontSize: '0.72rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.1em',
-                  color: 'var(--accent-text)',
-                }}
-              >
-                DOOR {focusedDoor.doorNumber}
-              </span>
-              <span style={{ color: 'var(--border-strong)' }}>|</span>
-              <h3
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontSize: '1.18rem',
-                  fontWeight: 700,
-                  color: 'var(--text-heading)',
-                }}
-              >
-                {focusedDoor.title}
-              </h3>
-            </div>
-            <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.65 }}>
-              {focusedDoor.description}
-            </p>
-            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.2rem' }}>
-              <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.68rem', color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
-                Featured Work:
-              </span>
-              {focusedDoor.featuredWork.map((item) => (
-                <span key={item} className="tech-tag">
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <button
-            type="button"
-            data-cursor="OPEN PORTAL"
-            onClick={() => handleDoorActivate(focusedDoor.id)}
-            className="btn-primary"
+        <ScrollReveal delay={140} duration={1.18} distance={30}>
+          <div
+            className="editorial-surface"
+            style={{
+              padding: '1.5rem 1.75rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '1.5rem',
+            }}
           >
-            <span>Open {focusedDoor.title} Gallery</span>
-            <ArrowUpRight size={15} />
-          </button>
-        </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', maxWidth: '640px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-code)',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.1em',
+                    color: 'var(--accent-text)',
+                  }}
+                >
+                  DOOR {focusedDoor.doorNumber}
+                </span>
+                <span style={{ color: 'var(--border-strong)' }}>|</span>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-heading)',
+                    fontSize: '1.18rem',
+                    fontWeight: 700,
+                    color: 'var(--text-heading)',
+                  }}
+                >
+                  {focusedDoor.title}
+                </h3>
+              </div>
+              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.65 }}>
+                {focusedDoor.description}
+              </p>
+              <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.2rem' }}>
+                <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.68rem', color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                  Featured Work:
+                </span>
+                {focusedDoor.featuredWork.map((item) => (
+                  <span key={item} className="tech-tag">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-cursor="OPEN PORTAL"
+              onClick={() => handleDoorActivate(focusedDoor.id)}
+              className="btn-primary"
+            >
+              <span>Open {focusedDoor.title} Gallery</span>
+              <ArrowUpRight size={15} />
+            </button>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

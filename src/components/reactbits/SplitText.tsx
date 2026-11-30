@@ -25,9 +25,9 @@ export const SplitText: React.FC<SplitTextProps> = ({
   splitType = 'words',
   trigger = 'scroll',
   delay = 0,
-  stagger = 0.045,
-  duration = 0.72,
-  y = 32,
+  stagger = 0.068,
+  duration = 1.12,
+  y = 38,
   className = '',
   style,
 }) => {
@@ -47,15 +47,16 @@ export const SplitText: React.FC<SplitTextProps> = ({
         duration,
         delay,
         stagger,
-        ease: 'power3.out',
+        ease: 'expo.out',
         clearProps: 'transform,willChange',
       };
 
       if (trigger === 'scroll') {
         tweenVars.scrollTrigger = {
           trigger: el,
-          start: 'top 93%',
+          start: 'top 87%',
           once: true,
+          fastScrollEnd: true,
         };
       }
 

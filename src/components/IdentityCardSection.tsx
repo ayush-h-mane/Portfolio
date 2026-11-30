@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Cpu, MapPin, RotateCw, ShieldCheck } from 'lucide-react';
 import { IDENTITY_CARD_CAPABILITIES, PERSONAL_INFO } from '../data/portfolioData';
 import { gsap, isCoarsePointer, prefersReducedMotion } from '../utils/smoothScroll';
+import { ScrollReveal } from './ScrollReveal';
 import { DecryptedText, ScrollVelocity, SplitText } from './reactbits';
 
 const VERIFIED_RIBBON_STACK = [
@@ -53,8 +54,8 @@ export const IdentityCardSection: React.FC = () => {
     gsap.to(el, {
       rotateX: 0,
       rotateY: targetY,
-      duration: 0.72,
-      ease: 'power3.out',
+      duration: 0.94,
+      ease: 'expo.out',
       overwrite: 'auto',
     });
   }, [flipped]);
@@ -105,8 +106,8 @@ export const IdentityCardSection: React.FC = () => {
     gsap.to(el, {
       rotateY: baseY + tiltY,
       rotateX: tiltX,
-      duration: 0.38,
-      ease: 'power3.out',
+      duration: 0.56,
+      ease: 'expo.out',
       overwrite: 'auto',
     });
   };
@@ -141,8 +142,8 @@ export const IdentityCardSection: React.FC = () => {
       gsap.to(el, {
         rotateX: 0,
         rotateY: flipped ? 180 : 0,
-        duration: 0.55,
-        ease: 'power3.out',
+        duration: 0.78,
+        ease: 'expo.out',
         overwrite: 'auto',
       });
     }
@@ -158,8 +159,8 @@ export const IdentityCardSection: React.FC = () => {
     gsap.to(el, {
       rotateX: 0,
       rotateY: flipped ? 180 : 0,
-      duration: 0.55,
-      ease: 'power3.out',
+      duration: 0.78,
+      ease: 'expo.out',
       overwrite: 'auto',
     });
   };
@@ -173,37 +174,39 @@ export const IdentityCardSection: React.FC = () => {
   };
 
   return (
-    <div className="editorial-band">
+    <div className="editorial-band--alt">
       <section id="about" className="editorial-container" aria-label="About and Interactive Engineering Identity Card">
         <div className="identity-layout">
           {/* Left Column: Editorial Engineering Narrative & Philosophy */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div>
               <div className="section-kicker">
-                <DecryptedText text="02 · About & Engineering Identity" animateOn="view" />
+                <DecryptedText text="01 · About & Engineering Identity" animateOn="view" />
               </div>
               <SplitText
                 as="h2"
                 text="Software Craft Meets Applied Artificial Intelligence."
                 className="section-heading"
                 splitType="words"
-                stagger={0.04}
+                stagger={0.068}
+                duration={1.15}
               />
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {PERSONAL_INFO.aboutBio.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  style={{
-                    fontSize: idx === 0 ? '1.03rem' : '0.95rem',
-                    fontWeight: idx === 0 ? 500 : 400,
-                    color: idx === 0 ? 'var(--text-heading)' : 'var(--text-muted)',
-                    lineHeight: 1.76,
-                  }}
-                >
-                  {paragraph}
-                </p>
+                <ScrollReveal key={idx} delay={idx * 120} duration={1.18} distance={28}>
+                  <p
+                    style={{
+                      fontSize: idx === 0 ? '1.03rem' : '0.95rem',
+                      fontWeight: idx === 0 ? 500 : 400,
+                      color: idx === 0 ? 'var(--text-heading)' : 'var(--text-muted)',
+                      lineHeight: 1.76,
+                    }}
+                  >
+                    {paragraph}
+                  </p>
+                </ScrollReveal>
               ))}
             </div>
 
@@ -216,62 +219,78 @@ export const IdentityCardSection: React.FC = () => {
                 paddingTop: '0.5rem',
               }}
             >
-              {PERSONAL_INFO.aboutPillars.slice(0, 4).map((pillar) => (
-                <div
+              {PERSONAL_INFO.aboutPillars.slice(0, 4).map((pillar, idx) => (
+                <ScrollReveal
                   key={pillar.id}
-                  className="editorial-surface"
-                  style={{ padding: '1rem 1.1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}
+                  delay={80 + idx * 105}
+                  duration={1.15}
+                  distance={30}
+                  style={{ height: '100%' }}
                 >
                   <div
+                    className="editorial-surface"
                     style={{
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '0.9rem',
-                      fontWeight: 700,
-                      color: 'var(--text-heading)',
+                      height: '100%',
+                      padding: '1rem 1.1rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.35rem',
                     }}
                   >
-                    {pillar.title}
+                    <div
+                      style={{
+                        fontFamily: 'var(--font-heading)',
+                        fontSize: '0.9rem',
+                        fontWeight: 700,
+                        color: 'var(--text-heading)',
+                      }}
+                    >
+                      {pillar.title}
+                    </div>
+                    <div style={{ fontSize: '0.81rem', color: 'var(--text-muted)', lineHeight: 1.52 }}>
+                      {pillar.description}
+                    </div>
                   </div>
-                  <div style={{ fontSize: '0.81rem', color: 'var(--text-muted)', lineHeight: 1.52 }}>
-                    {pillar.description}
-                  </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
 
             {/* Explicit Flip Control & Interaction Legend */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '0.85rem',
-                paddingTop: '0.5rem',
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setFlipped((prev) => !prev)}
-                className="btn-secondary"
-                aria-pressed={flipped}
-              >
-                <RotateCw size={15} />
-                <span>{flipped ? 'Show Identity Front' : 'Flip Card for Capabilities'}</span>
-              </button>
-              <span
+            <ScrollReveal delay={200} duration={1.1} distance={24}>
+              <div
                 style={{
-                  fontFamily: 'var(--font-code)',
-                  fontSize: '0.72rem',
-                  color: 'var(--text-faint)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '0.85rem',
+                  paddingTop: '0.5rem',
                 }}
               >
-                Drag to rotate · Click or tap to flip
-              </span>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => setFlipped((prev) => !prev)}
+                  className="btn-secondary"
+                  aria-pressed={flipped}
+                >
+                  <RotateCw size={15} />
+                  <span>{flipped ? 'Show Identity Front' : 'Flip Card for Capabilities'}</span>
+                </button>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-code)',
+                    fontSize: '0.72rem',
+                    color: 'var(--text-faint)',
+                  }}
+                >
+                  Drag to rotate · Click or tap to flip
+                </span>
+              </div>
+            </ScrollReveal>
           </div>
 
           {/* Right Column: Interactive 3D Draggable, Tilting & Flippable Identity Card */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.9rem' }}>
+          <ScrollReveal direction="scale" delay={180} duration={1.28} distance={36}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.9rem' }}>
             <div
               ref={stageRef}
               className="id-card-stage"
@@ -567,6 +586,7 @@ export const IdentityCardSection: React.FC = () => {
               {flipped ? 'SIDE B · VERIFIED CAPABILITIES' : 'SIDE A · ENGINEERING IDENTITY'}
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </section>
 

@@ -10,16 +10,33 @@ import {
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import type { NavSection } from '../types/portfolio';
-import { gsap, prefersReducedMotion } from '../utils/smoothScroll';
-import { BlurText, DecryptedText, Magnet, SplitText } from './reactbits';
+import { gsap, isCoarsePointer, prefersReducedMotion } from '../utils/smoothScroll';
+import { HeroAmbientCanvas } from './HeroAmbientCanvas';
+import { BlurText, Magnet, SplitText } from './reactbits';
 
 interface HeroProps {
   onNavigate: (section: NavSection) => void;
 }
 
+const HERO_MARQUEE_ITEMS = [
+  'FULL-STACK ARCHITECTURE',
+  'APPLIED AI & MACHINE LEARNING',
+  'AKV NUDITARANGA 2026',
+  'MULTILINGUAL NLP TRANSFORMERS',
+  'FASTAPI · REACT · POSTGRESQL',
+  'GENERATIVE AI & LLM WORKFLOWS',
+  'BENGALURU, INDIA',
+];
+
 export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const sectionRef = useRef<HTMLElement>(null);
+  const bgTypeTopRef = useRef<HTMLDivElement>(null);
+  const bgTypeBotRef = useRef<HTMLDivElement>(null);
+  const beamRef = useRef<HTMLDivElement>(null);
+  const portraitStageRef = useRef<HTMLDivElement>(null);
+  const portraitImgRef = useRef<HTMLImageElement>(null);
 
+  // Opening choreography + scroll-linked poster depth parallax
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || prefersReducedMotion()) return;
@@ -27,34 +44,155 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.hero-gsap-item',
-        { opacity: 0, y: 16 },
+        { opacity: 0, y: 28 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
-          stagger: 0.065,
-          delay: 0.08,
-          ease: 'power3.out',
+          duration: 1.08,
+          stagger: 0.095,
+          delay: 0.62,
+          ease: 'expo.out',
           clearProps: 'transform',
         }
       );
 
-      // Subtle architectural rise reveal for the transparent portrait cutout
+      gsap.fromTo(
+        '.hero-name-rule',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 1.15,
+          delay: 0.82,
+          ease: 'expo.out',
+        }
+      );
+
+      gsap.fromTo(
+        '.hero-bg-type-row',
+        { opacity: 0, scale: 0.96 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 1.5,
+          stagger: 0.16,
+          delay: 0.68,
+          ease: 'expo.out',
+        }
+      );
+
       gsap.fromTo(
         '.hero-portrait-cutout',
-        { opacity: 0, y: 26 },
+        { opacity: 0, y: 52, scale: 0.95 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.85,
-          delay: 0.14,
-          ease: 'power3.out',
+          scale: 1,
+          duration: 1.38,
+          delay: 0.66,
+          ease: 'expo.out',
           clearProps: 'transform',
         }
       );
+
+      // Scroll-driven poster depth separation as visitor glides into About
+      if (portraitStageRef.current) {
+        gsap.to(portraitStageRef.current, {
+          y: -38,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.85,
+          },
+        });
+      }
+
+      if (bgTypeTopRef.current) {
+        gsap.to(bgTypeTopRef.current, {
+          xPercent: -9,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.95,
+          },
+        });
+      }
+
+      if (bgTypeBotRef.current) {
+        gsap.to(bgTypeBotRef.current, {
+          xPercent: 9,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.95,
+          },
+        });
+      }
+
+      gsap.to('.hero-scroll-cue', {
+        opacity: 0,
+        y: 10,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: '+=240',
+          scrub: true,
+        },
+      });
     }, section);
 
     return () => ctx.revert();
+  }, []);
+
+  // Multi-layer mouse 3D depth parallax (portrait, background poster typography & studio light beam)
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || isCoarsePointer() || prefersReducedMotion()) return;
+
+    const img = portraitImgRef.current;
+    const bgTop = bgTypeTopRef.current;
+    const bgBot = bgTypeBotRef.current;
+    const beam = beamRef.current;
+
+    const qImgX = img ? gsap.quickTo(img, 'x', { duration: 0.85, ease: 'expo.out' }) : null;
+    const qImgY = img ? gsap.quickTo(img, 'y', { duration: 0.85, ease: 'expo.out' }) : null;
+    const qTopX = bgTop ? gsap.quickTo(bgTop, 'x', { duration: 1.2, ease: 'expo.out' }) : null;
+    const qBotX = bgBot ? gsap.quickTo(bgBot, 'x', { duration: 1.2, ease: 'expo.out' }) : null;
+    const qBeamX = beam ? gsap.quickTo(beam, 'x', { duration: 1.15, ease: 'expo.out' }) : null;
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      const rect = section.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+      qImgX?.(nx * 10);
+      qImgY?.(ny * 6);
+      qTopX?.(-nx * 28);
+      qBotX?.(nx * 24);
+      qBeamX?.(nx * 46);
+    };
+
+    const onLeave = () => {
+      qImgX?.(0);
+      qImgY?.(0);
+      qTopX?.(0);
+      qBotX?.(0);
+      qBeamX?.(0);
+    };
+
+    section.addEventListener('pointermove', onMove, { passive: true });
+    section.addEventListener('pointerleave', onLeave);
+    return () => {
+      section.removeEventListener('pointermove', onMove);
+      section.removeEventListener('pointerleave', onLeave);
+    };
   }, []);
 
   return (
@@ -64,132 +202,130 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       className="hero-editorial-section"
       aria-label="Personal Introduction"
     >
+      {/* Layer 0: Interactive Living Wave Field, Constellation & Click Shockwaves */}
+      <HeroAmbientCanvas />
+
+      {/* Atmospheric Studio Volumetric Light Cone & Ambient Orbs */}
+      <div ref={beamRef} className="hero-volumetric-beam" aria-hidden="true" />
+      <div className="hero-ambient-orb hero-ambient-orb--a" aria-hidden="true" />
+      <div className="hero-ambient-orb hero-ambient-orb--b" aria-hidden="true" />
+
+      {/* Layer 1: Colossal Kinetic Background Poster Typography (Sits Behind Frameless Cutout) */}
+      <div className="hero-bg-type-layer" aria-hidden="true">
+        <div ref={bgTypeTopRef} className="hero-bg-type-row hero-bg-type-row--top">
+          <span>AI SYSTEMS</span>
+          <span className="hero-bg-type-stroke">· FULL-STACK ·</span>
+          <span>ENGINEER</span>
+        </div>
+        <div ref={bgTypeBotRef} className="hero-bg-type-row hero-bg-type-row--bottom">
+          <span className="hero-bg-type-stroke">BENGALURU</span>
+          <span>· EDITION 2026 ·</span>
+          <span className="hero-bg-type-stroke">PORTFOLIO</span>
+        </div>
+      </div>
+
+      {/* Foreground Asymmetric Editorial Poster Grid */}
       <div className="hero-editorial-grid">
-        {/* Left Editorial Typography & Personal Introduction */}
+        {/* Left Column: Clean Monumental Editorial Typography, Pitch & Magnetic CTAs */}
         <div className="hero-copy-col">
-          {/* Editorial Eyebrow */}
-          <div className="hero-gsap-item">
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                fontFamily: 'var(--font-code)',
-                fontSize: '0.72rem',
-                fontWeight: 600,
-                letterSpacing: '0.11em',
-                textTransform: 'uppercase',
-                color: 'var(--accent-text)',
-              }}
-            >
-              <MapPin size={13} />
-              <span>{PERSONAL_INFO.location}</span>
+          {/* Live Status Pill + Kinetic Activity Waveform */}
+          <div className="hero-gsap-item hero-top-meta">
+            <span className="hero-status-pill">
+              <span className="hero-status-beacon" aria-hidden="true" />
+              <MapPin size={12} />
+              <span>{PERSONAL_INFO.shortLocation} · AI &amp; Full-Stack</span>
+            </span>
+            <span className="hero-wave-eq" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
             </span>
           </div>
 
-          {/* Primary Name & Role */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+          {/* Monumental Display Headline + Sweeping Accent Hairline */}
+          <div className="hero-title-lockup">
+            <div className="hero-gsap-item hero-pretitle">
+              SOFTWARE ENGINEER · AI &amp; FULL-STACK SPECIALIZATION
+            </div>
             <SplitText
               as="h1"
               text={PERSONAL_INFO.displayName}
               splitType="chars"
               trigger="mount"
-              delay={0.04}
-              stagger={0.022}
-              duration={0.58}
-              y={30}
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(2.55rem, 5.6vw, 4.35rem)',
-                fontWeight: 800,
-                letterSpacing: '-0.032em',
-                lineHeight: 1.03,
-                color: 'var(--text-heading)',
-              }}
+              delay={0.62}
+              stagger={0.04}
+              duration={1.15}
+              y={44}
+              className="hero-display-title"
             />
-
-            <p
-              style={{
-                fontFamily: 'var(--font-code)',
-                fontSize: 'clamp(0.82rem, 1.3vw, 0.95rem)',
-                fontWeight: 600,
-                letterSpacing: '0.11em',
-                color: 'var(--accent-text)',
-                textTransform: 'uppercase',
-              }}
-            >
-              <DecryptedText text={PERSONAL_INFO.titleUpper} animateOn="mount" speed={20} />
-            </p>
+            <div className="hero-name-rule" aria-hidden="true" />
           </div>
 
-          {/* Tagline */}
-          <BlurText
-            as="p"
-            text={`“${PERSONAL_INFO.tagline}”`}
-            trigger="mount"
-            delay={0.14}
-            stagger={0.032}
-            duration={0.5}
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.1rem, 1.9vw, 1.38rem)',
-              fontWeight: 600,
-              color: 'var(--text-heading)',
-              lineHeight: 1.4,
-              letterSpacing: '-0.02em',
-            }}
-          />
+          {/* Punchy Two-Line Editorial Value Statement */}
+          <div className="hero-pitch-wrap">
+            <BlurText
+              as="p"
+              text="Building Intelligent Systems."
+              trigger="mount"
+              delay={0.78}
+              stagger={0.055}
+              duration={1.02}
+              className="hero-pitch-primary"
+            />
+            <BlurText
+              as="p"
+              text="Engineering Solutions That Matter."
+              trigger="mount"
+              delay={0.92}
+              stagger={0.055}
+              duration={1.06}
+              className="hero-pitch-accent"
+            />
+          </div>
 
-          {/* Introduction Paragraph */}
+          {/* Clean Editorial Introduction Paragraph */}
           <p
             className="hero-gsap-item"
             style={{
               fontSize: '0.99rem',
-              lineHeight: 1.76,
+              lineHeight: 1.78,
               color: 'var(--text-muted)',
-              maxWidth: '590px',
+              maxWidth: '585px',
             }}
           >
             {PERSONAL_INFO.intro}
           </p>
 
-          {/* Structured Supporting Academic & Location Metadata */}
+          {/* Clean Frameless Architectural Credential Line */}
           <div className="hero-gsap-item hero-meta-strip">
             <div>
-              <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.67rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
-                Degree &amp; Specialization
-              </div>
-              <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-heading)', marginTop: '0.18rem' }}>
+              <div className="hero-meta-label">Degree &amp; Track</div>
+              <div className="hero-meta-value">
                 {PERSONAL_INFO.education.degree}
               </div>
             </div>
             <div>
-              <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.67rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
-                Institution &amp; University
-              </div>
-              <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-heading)', marginTop: '0.18rem' }}>
-                {PERSONAL_INFO.education.institution} · VTU
+              <div className="hero-meta-label">Institution · Standing</div>
+              <div className="hero-meta-value">
+                Acharya Institute · VTU ({PERSONAL_INFO.education.graduationYear} · CGPA {PERSONAL_INFO.education.cgpa})
               </div>
             </div>
             <div>
-              <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.67rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
-                Expected Graduation
-              </div>
-              <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-heading)', marginTop: '0.18rem' }}>
-                {PERSONAL_INFO.education.graduationYear} · CGPA {PERSONAL_INFO.education.cgpa}
-              </div>
-            </div>
-            <div>
-              <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.67rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
-                Leadership
-              </div>
-              <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--accent-text)', marginTop: '0.18rem' }}>
+              <div className="hero-meta-label">Leadership</div>
+              <div className="hero-meta-value" style={{ color: 'var(--accent-text)' }}>
                 {PERSONAL_INFO.leadershipTitle}
+              </div>
+            </div>
+            <div>
+              <div className="hero-meta-label">Focus</div>
+              <div className="hero-meta-value">
+                Full-Stack Systems &amp; Applied AI
               </div>
             </div>
           </div>
 
-          {/* Primary Actions */}
+          {/* Magnetic Primary Actions */}
           <div
             className="hero-gsap-item hero-cta-row"
             style={{
@@ -199,10 +335,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               gap: '0.7rem',
             }}
           >
-            <Magnet strength={6}>
+            <Magnet strength={7}>
               <button
                 type="button"
-                className="btn-primary"
+                className="btn-primary hero-cta-sheen"
                 onClick={() => onNavigate('work')}
               >
                 <span>Explore My Work</span>
@@ -236,7 +372,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             </Magnet>
           </div>
 
-          {/* Quiet Social Strip + Scroll Indicator */}
+          {/* Quiet Social Strip + Animated Scroll Cue */}
           <div
             className="hero-gsap-item"
             style={{
@@ -245,7 +381,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               justifyContent: 'space-between',
               flexWrap: 'wrap',
               gap: '1rem',
-              paddingTop: '0.35rem',
+              paddingTop: '0.15rem',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
@@ -254,15 +390,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontSize: '0.84rem',
-                  fontWeight: 600,
-                  color: 'var(--text-heading)',
-                  textDecoration: 'none',
-                }}
+                className="hero-social-link"
               >
                 <GithubIcon size={15} />
                 <span>GitHub</span>
@@ -273,15 +401,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontSize: '0.84rem',
-                  fontWeight: 600,
-                  color: 'var(--text-heading)',
-                  textDecoration: 'none',
-                }}
+                className="hero-social-link"
               >
                 <LinkedinIcon size={15} />
                 <span>LinkedIn</span>
@@ -291,30 +411,46 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
             <button
               type="button"
-              onClick={() => onNavigate('work')}
-              className="btn-ghost"
-              style={{
-                padding: '0.35rem 0.6rem',
-                fontFamily: 'var(--font-code)',
-                fontSize: '0.72rem',
-                letterSpacing: '0.07em',
-                color: 'var(--text-muted)',
-              }}
+              onClick={() => onNavigate('about')}
+              className="hero-scroll-cue"
             >
-              <span>ENTER THE PORTALS</span>
+              <span className="hero-scroll-mouse" aria-hidden="true">
+                <span className="hero-scroll-dot" />
+              </span>
+              <span>SCROLL TO EXPLORE</span>
               <ArrowDown size={13} />
             </button>
           </div>
         </div>
 
-        {/* Right Column: Large Frameless Transparent Portrait Cutout */}
-        <div className="hero-portrait-col">
+        {/* Right Column: Large Clean Frameless Portrait Cutout (Zero Box, Zero Rings) */}
+        <div ref={portraitStageRef} className="hero-portrait-col">
+          {/* Soft Atmospheric Rim Glow Behind Cutout */}
+          <div className="hero-portrait-aura" aria-hidden="true" />
+
           <img
+            ref={portraitImgRef}
             src={PERSONAL_INFO.avatarImage}
             alt="Ayush H Mane — Software Engineer with AI Specialization"
             decoding="async"
             className="hero-portrait-cutout"
           />
+        </div>
+      </div>
+
+      {/* Seamless Bottom Kinetic Discipline Marquee Strip (Pauses on Hover) */}
+      <div className="hero-marquee-strip" aria-hidden="true">
+        <div className="hero-marquee-track">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="hero-marquee-segment">
+              {HERO_MARQUEE_ITEMS.map((item) => (
+                <span key={`${dup}-${item}`} className="hero-marquee-item">
+                  <span className="hero-marquee-dot" />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

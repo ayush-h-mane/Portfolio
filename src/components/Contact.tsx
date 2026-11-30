@@ -13,6 +13,7 @@ import {
 import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsAppIcon } from './Icons';
 import { ENQUIRY_REASONS, ENQUIRY_TOPICS, PERSONAL_INFO } from '../data/portfolioData';
 import { gsap, prefersReducedMotion } from '../utils/smoothScroll';
+import { ScrollReveal } from './ScrollReveal';
 import { DecryptedText, Magnet, SplitText } from './reactbits';
 
 const STEP_LABELS = [
@@ -47,8 +48,8 @@ export const Contact: React.FC = () => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         stepBodyRef.current,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out', clearProps: 'transform' }
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.56, ease: 'expo.out', clearProps: 'transform' }
       );
     }, stepBodyRef);
     return () => ctx.revert();
@@ -189,25 +190,29 @@ export const Contact: React.FC = () => {
             text="WHAT WOULD YOU LIKE TO BUILD TOGETHER?"
             className="section-heading"
             splitType="words"
-            stagger={0.04}
+            stagger={0.068}
+            duration={1.15}
           />
-          <p className="section-subtitle">
-            Share a software engineering opportunity, AI/ML role, freelance build, or technical
-            collaboration through five quick steps—or reach out directly.
-          </p>
+          <ScrollReveal delay={130} duration={1.12} distance={24}>
+            <p className="section-subtitle">
+              Share a software engineering opportunity, AI/ML role, freelance build, or technical
+              collaboration through five quick steps—or reach out directly.
+            </p>
+          </ScrollReveal>
         </div>
 
         <div className="enquiry-layout">
           {/* Left Column: Real Direct Channels & Resume */}
-          <div
-            className="editorial-surface"
-            style={{
-              padding: '1.85rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '1.35rem',
-            }}
-          >
+          <ScrollReveal delay={100} duration={1.2} distance={32}>
+            <div
+              className="editorial-surface"
+              style={{
+                padding: '1.85rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1.35rem',
+              }}
+            >
             <div>
               <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--accent-text)' }}>
                 DIRECT CHANNELS
@@ -315,18 +320,20 @@ export const Contact: React.FC = () => {
               </div>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Right Column: 5-Step Guided Interactive Enquiry Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="editorial-surface"
-            style={{
-              padding: '2rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '1.5rem',
-            }}
-          >
+          <ScrollReveal delay={200} duration={1.22} distance={36}>
+            <form
+              onSubmit={handleSubmit}
+              className="editorial-surface"
+              style={{
+                padding: '2rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1.5rem',
+              }}
+            >
             {/* Progress Header */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
@@ -691,7 +698,8 @@ export const Contact: React.FC = () => {
                 )}
               </div>
             )}
-          </form>
+            </form>
+          </ScrollReveal>
         </div>
       </section>
     </div>

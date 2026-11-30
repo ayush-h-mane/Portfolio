@@ -32,8 +32,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       ctx = gsap.context(() => {
         gsap.fromTo(
           cardRef.current,
-          { opacity: 0, y: 18, scale: 0.96 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform' }
+          { opacity: 0, y: 24, scale: 0.97 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.58, ease: 'expo.out', clearProps: 'transform' }
         );
       }, cardRef);
     }

@@ -4,6 +4,9 @@ import { gsap, prefersReducedMotion } from '../utils/smoothScroll';
 interface ScrollRevealProps {
   children: React.ReactNode;
   delay?: number;
+  duration?: number;
+  distance?: number;
+  start?: string;
   direction?: 'up' | 'down' | 'left' | 'right' | 'scale';
   className?: string;
   style?: React.CSSProperties;
@@ -11,11 +14,15 @@ interface ScrollRevealProps {
 
 /**
  * GSAP + ScrollTrigger powered entrance wrapper.
- * Automatically renders immediately with zero displacement under prefers-reduced-motion.
+ * Slow, fluid exponential glide triggered cleanly inside the viewport,
+ * and immediately visible with zero displacement under prefers-reduced-motion.
  */
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   delay = 0,
+  duration = 1.15,
+  distance = 34,
+  start = 'top 86%',
   direction = 'up',
   className = '',
   style,
@@ -29,23 +36,23 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     const fromVars: gsap.TweenVars = { opacity: 0 };
     switch (direction) {
       case 'up':
-        fromVars.y = 22;
+        fromVars.y = distance;
         break;
       case 'down':
-        fromVars.y = -18;
+        fromVars.y = -Math.round(distance * 0.75);
         break;
       case 'left':
-        fromVars.x = 22;
+        fromVars.x = distance;
         break;
       case 'right':
-        fromVars.x = -22;
+        fromVars.x = -distance;
         break;
       case 'scale':
-        fromVars.y = 14;
-        fromVars.scale = 0.97;
+        fromVars.y = Math.round(distance * 0.65);
+        fromVars.scale = 0.965;
         break;
       default:
-        fromVars.y = 22;
+        fromVars.y = distance;
     }
 
     const ctx = gsap.context(() => {
@@ -54,20 +61,21 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
         x: 0,
         y: 0,
         scale: 1,
-        duration: 0.68,
+        duration,
         delay: delay / 1000,
-        ease: 'power3.out',
+        ease: 'expo.out',
         clearProps: 'transform,willChange',
         scrollTrigger: {
           trigger: el,
-          start: 'top 94%',
+          start,
           once: true,
+          fastScrollEnd: true,
         },
       });
     }, el);
 
     return () => ctx.revert();
-  }, [delay, direction]);
+  }, [delay, duration, distance, start, direction]);
 
   return (
     <div ref={ref} className={className} style={style}>

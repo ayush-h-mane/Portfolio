@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { DesktopPointerHalo, ScrollProgressHUD } from './components/MotionPrimitives';
+import { LandingIntroCurtain } from './components/LandingIntroCurtain';
 import { ClickSpark } from './components/reactbits';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { IdentityCardSection } from './components/IdentityCardSection';
 import { DoorWallSection } from './components/DoorWallSection';
 import { WorkGallerySection } from './components/WorkGallerySection';
-import { IdentityCardSection } from './components/IdentityCardSection';
 import { StoryTimelineSection } from './components/StoryTimelineSection';
 import { LeadershipSection } from './components/LeadershipSection';
 import { Contact } from './components/Contact';
@@ -13,15 +15,15 @@ import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { AIChatBot } from './components/AIChatBot';
 import { InteractiveTerminal } from './components/InteractiveTerminal';
-import { scrollToSection, useLenisGsap } from './utils/smoothScroll';
+import { prefersReducedMotion, scrollToSection, useLenisGsap } from './utils/smoothScroll';
 import type { DisciplineDoorId, NavSection } from './types/portfolio';
 
 const THEME_STORAGE_KEY = 'portfolio_theme';
 
 const SECTION_ORDER: NavSection[] = [
   'home',
-  'work',
   'about',
+  'work',
   'experience',
   'leadership',
   'contact',
@@ -101,14 +103,77 @@ export function App() {
     scrollToSection('#work-gallery', { offset: -64 });
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    const root = document.documentElement;
-    root.classList.add('theme-transitioning');
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-    window.setTimeout(() => {
-      root.classList.remove('theme-transitioning');
-    }, 380);
-  }, []);
+  const toggleTheme = useCallback(
+    (origin?: { x: number; y: number }) => {
+      const nextTheme: 'light' | 'dark' = theme === 'light' ? 'dark' : 'light';
+      const root = document.documentElement;
+
+      const applyTheme = () => {
+        root.setAttribute('data-theme', nextTheme);
+        setTheme(nextTheme);
+      };
+
+      const docWithVT = document as Document & {
+        startViewTransition?: (cb: () => void) => {
+          ready: Promise<void>;
+          finished: Promise<void>;
+        };
+      };
+
+      // Smooth circular radial reveal from the clicked Theme toggle orb
+      if (typeof docWithVT.startViewTransition === 'function' && !prefersReducedMotion()) {
+        const x = origin?.x ?? window.innerWidth - 40;
+        const y = origin?.y ?? 32;
+        const endRadius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+
+        root.classList.add('theme-vt-active');
+        const transition = docWithVT.startViewTransition(() => {
+          flushSync(applyTheme);
+        });
+
+        transition.ready
+          .then(() => {
+            root.animate(
+              {
+                clipPath: [
+                  `circle(0px at ${x}px ${y}px)`,
+                  `circle(${endRadius}px at ${x}px ${y}px)`,
+                ],
+              },
+              {
+                duration: 760,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            );
+          })
+          .catch(() => {});
+
+        transition.finished
+          .finally(() => {
+            root.classList.remove('theme-vt-active');
+          })
+          .catch(() => {});
+        return;
+      }
+
+      if (prefersReducedMotion()) {
+        applyTheme();
+        return;
+      }
+
+      // Graceful multi-surface cross-dissolve fallback
+      root.classList.add('theme-transitioning');
+      applyTheme();
+      window.setTimeout(() => {
+        root.classList.remove('theme-transitioning');
+      }, 500);
+    },
+    [theme]
+  );
 
   return (
     <div className="editorial-shell">
@@ -116,7 +181,8 @@ export function App() {
         Skip to main content
       </a>
 
-      {/* Scroll Progress Hairline, Subtle Desktop Pointer Halo & ClickSpark */}
+      {/* Architectural Opening Curtain, Scroll Progress Hairline, Pointer Halo & ClickSpark */}
+      <LandingIntroCurtain />
       <ScrollProgressHUD />
       <DesktopPointerHalo />
       <ClickSpark />
@@ -135,25 +201,24 @@ export function App() {
         {/* 00 — Personal Editorial Introduction */}
         <Hero onNavigate={navigateToSection} />
 
-        {/* 01 — Signature Interactive Architectural Door Wall */}
+        {/* 01 — About & Interactive 3D Engineering Identity Card */}
+        <IdentityCardSection />
+
+        {/* 02 — Signature Interactive Architectural Door Wall & Project Galleries */}
         <DoorWallSection
           activeDiscipline={activeDiscipline}
           onOpenDoor={handleOpenDisciplineDoor}
         />
 
-        {/* Dedicated Discipline Galleries & Alternating Project Case Studies */}
         <WorkGallerySection
           activeDiscipline={activeDiscipline}
           onSelectDiscipline={setActiveDiscipline}
         />
 
-        {/* 02 — About & Interactive 3D Engineering Identity Card */}
-        <IdentityCardSection />
-
         {/* 03 — My Story Chronological Interactive Timeline + Verified Credentials */}
         <StoryTimelineSection />
 
-        {/* 04 — Leadership: Acharya Kannada Vedike */}
+        {/* 04 — Leadership & Campus Activities */}
         <LeadershipSection />
 
         {/* 05 — Interactive 5-Step Guided Contact Enquiry Flow */}

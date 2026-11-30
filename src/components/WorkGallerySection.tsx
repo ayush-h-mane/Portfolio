@@ -22,6 +22,7 @@ import {
 import { GithubIcon } from './Icons';
 import { ProjectModal } from './ProjectModal';
 import { ProjectVisual } from './ProjectVisual';
+import { ScrollReveal } from './ScrollReveal';
 import { DecryptedText, SplitText, SpotlightCard } from './reactbits';
 
 interface WorkGallerySectionProps {
@@ -54,34 +55,54 @@ export const WorkGallerySection: React.FC<WorkGallerySectionProps> = ({
       : FEATURED_PROJECTS.filter((p) => p.disciplines.includes(activeDiscipline));
 
   useEffect(() => {
-    refreshScrollTriggers(120);
-    if (prefersReducedMotion() || !galleryRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.work-exhibit-block',
-        { opacity: 0, y: 18 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.075,
-          ease: 'power3.out',
-          clearProps: 'transform',
-        }
-      );
+    if (prefersReducedMotion() || !galleryRef.current) {
+      refreshScrollTriggers(120);
+      return;
+    }
 
-      gsap.fromTo(
-        '.work-media-curtain',
-        { clipPath: 'inset(6% 0% 0% 0%)' },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.62,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'clipPath',
-        }
-      );
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.work-exhibit-block').forEach((block) => {
+        gsap.fromTo(
+          block,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: 'expo.out',
+            clearProps: 'transform,willChange',
+            scrollTrigger: {
+              trigger: block,
+              start: 'top 86%',
+              once: true,
+              fastScrollEnd: true,
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('.work-media-curtain').forEach((media) => {
+        gsap.fromTo(
+          media,
+          { clipPath: 'inset(10% 0% 0% 0%)', opacity: 0.78 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            opacity: 1,
+            duration: 1.26,
+            ease: 'expo.out',
+            clearProps: 'clipPath',
+            scrollTrigger: {
+              trigger: media,
+              start: 'top 86%',
+              once: true,
+              fastScrollEnd: true,
+            },
+          }
+        );
+      });
     }, galleryRef);
+
+    refreshScrollTriggers(100);
     return () => ctx.revert();
   }, [activeDiscipline]);
 
@@ -153,13 +174,16 @@ export const WorkGallerySection: React.FC<WorkGallerySectionProps> = ({
                 text={activeDoor ? activeDoor.title : 'Selected Engineering Work & Case Studies'}
                 className="section-heading"
                 splitType="words"
-                stagger={0.04}
+                stagger={0.068}
+                duration={1.15}
               />
-              <p className="section-subtitle">
-                {activeDoor
-                  ? activeDoor.galleryIntro
-                  : 'Real-world deployed software, multi-tenant system design, multilingual NLP transformers, cybersecurity ML engines, and LLM analytical pipelines.'}
-              </p>
+              <ScrollReveal delay={130} duration={1.12} distance={24}>
+                <p className="section-subtitle">
+                  {activeDoor
+                    ? activeDoor.galleryIntro
+                    : 'Real-world deployed software, multi-tenant system design, multilingual NLP transformers, cybersecurity ML engines, and LLM analytical pipelines.'}
+                </p>
+              </ScrollReveal>
             </div>
 
             <button
@@ -174,33 +198,35 @@ export const WorkGallerySection: React.FC<WorkGallerySectionProps> = ({
           </div>
 
           {/* Portal Switcher Bar */}
-          <div
-            role="tablist"
-            aria-label="Filter projects by engineering portal"
-            style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeDiscipline === 'all'}
-              onClick={() => onSelectDiscipline('all')}
-              className={`filter-tab ${activeDiscipline === 'all' ? 'filter-tab--active' : ''}`}
+          <ScrollReveal delay={180} duration={1.08} distance={20}>
+            <div
+              role="tablist"
+              aria-label="Filter projects by engineering portal"
+              style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}
             >
-              ALL WORK ({FEATURED_PROJECTS.length})
-            </button>
-            {DISCIPLINE_DOORS.map((door) => (
               <button
-                key={door.id}
                 type="button"
                 role="tab"
-                aria-selected={activeDiscipline === door.id}
-                onClick={() => onSelectDiscipline(door.id)}
-                className={`filter-tab ${activeDiscipline === door.id ? 'filter-tab--active' : ''}`}
+                aria-selected={activeDiscipline === 'all'}
+                onClick={() => onSelectDiscipline('all')}
+                className={`filter-tab ${activeDiscipline === 'all' ? 'filter-tab--active' : ''}`}
               >
-                {door.doorNumber} · {door.title}
+                ALL WORK ({FEATURED_PROJECTS.length})
               </button>
-            ))}
-          </div>
+              {DISCIPLINE_DOORS.map((door) => (
+                <button
+                  key={door.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDiscipline === door.id}
+                  onClick={() => onSelectDiscipline(door.id)}
+                  className={`filter-tab ${activeDiscipline === door.id ? 'filter-tab--active' : ''}`}
+                >
+                  {door.doorNumber} · {door.title}
+                </button>
+              ))}
+            </div>
+          </ScrollReveal>
         </div>
 
         {/* Alternating Non-Repetitive Editorial Showcases */}

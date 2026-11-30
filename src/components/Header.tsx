@@ -23,13 +23,13 @@ interface HeaderProps {
   onSelectDoor: (doorId: DisciplineDoorId) => void;
   onOpenTerminal?: () => void;
   theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  onToggleTheme: (origin?: { x: number; y: number }) => void;
 }
 
 const NAV_LINKS: { id: NavSection; label: string; overlayLabel: string; index: string }[] = [
   { id: 'home', label: 'Home', overlayLabel: 'HOME', index: '00' },
-  { id: 'work', label: 'Work', overlayLabel: 'WORK', index: '01' },
-  { id: 'about', label: 'About', overlayLabel: 'ABOUT', index: '02' },
+  { id: 'about', label: 'About', overlayLabel: 'ABOUT', index: '01' },
+  { id: 'work', label: 'Work', overlayLabel: 'WORK', index: '02' },
   { id: 'experience', label: 'Experience', overlayLabel: 'EXPERIENCE', index: '03' },
   { id: 'leadership', label: 'Leadership', overlayLabel: 'LEADERSHIP', index: '04' },
   { id: 'contact', label: 'Contact', overlayLabel: 'CONTACT', index: '05' },
@@ -138,18 +138,18 @@ export const Header: React.FC<HeaderProps> = ({
         gsap.fromTo(
           overlayRef.current,
           { opacity: 0 },
-          { opacity: 1, duration: 0.28, ease: 'power2.out' }
+          { opacity: 1, duration: 0.45, ease: 'expo.out' }
         );
         gsap.fromTo(
           '.menu-stagger-item',
-          { opacity: 0, y: 24 },
+          { opacity: 0, y: 28 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.44,
-            stagger: 0.045,
-            delay: 0.06,
-            ease: 'power3.out',
+            duration: 0.78,
+            stagger: 0.065,
+            delay: 0.08,
+            ease: 'expo.out',
             clearProps: 'transform',
           }
         );
@@ -228,12 +228,27 @@ export const Header: React.FC<HeaderProps> = ({
           <div className={`header-cluster header-actions-cluster ${scrolled ? 'header-cluster--scrolled' : ''}`}>
             <button
               type="button"
-              onClick={onToggleTheme}
-              className="header-circle-btn"
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                onToggleTheme({
+                  x: rect.left + rect.width / 2,
+                  y: rect.top + rect.height / 2,
+                });
+              }}
+              className="header-circle-btn header-theme-btn"
               aria-label={theme === 'light' ? 'Switch to night mode' : 'Switch to light mode'}
               title={theme === 'light' ? 'Switch to Night Theme' : 'Switch to Light Theme'}
             >
-              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
+              <span className="theme-icon-stack" aria-hidden="true">
+                <Moon
+                  size={15}
+                  className={`theme-icon theme-icon--moon ${theme === 'light' ? 'theme-icon--active' : ''}`}
+                />
+                <Sun
+                  size={15}
+                  className={`theme-icon theme-icon--sun ${theme === 'dark' ? 'theme-icon--active' : ''}`}
+                />
+              </span>
             </button>
 
             <button

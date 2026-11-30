@@ -148,12 +148,23 @@ export interface LeadershipGalleryItem {
   image: string;
 }
 
+export interface LeadershipActivityItem {
+  id: string;
+  index: string;
+  period: string;
+  title: string;
+  organization: string;
+  description: string;
+  icon: 'users' | 'theater' | 'coordinator' | 'events';
+}
+
 export interface LeadershipRole {
   position: string;
   displayTitle: string;
   institution: string;
   description: string;
   contributions: string[];
+  activities: LeadershipActivityItem[];
   gallery: LeadershipGalleryItem[];
 }
 

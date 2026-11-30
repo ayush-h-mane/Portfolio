@@ -20,6 +20,7 @@ VERIFIED PROFILE OF AYUSH H MANE:
 - Contact: Email ${PERSONAL_INFO.email} | Phone/WhatsApp ${PERSONAL_INFO.phone} | GitHub ${PERSONAL_INFO.github} | LinkedIn ${PERSONAL_INFO.linkedin}
 - Education: ${PERSONAL_INFO.education.degree}, ${PERSONAL_INFO.education.institution}, ${PERSONAL_INFO.education.university} (${PERSONAL_INFO.education.period}) | CGPA: ${PERSONAL_INFO.education.cgpa}
 - Leadership: ${LEADERSHIP_PROFILE.displayTitle} at ${LEADERSHIP_PROFILE.institution} — ${LEADERSHIP_PROFILE.contributions.join(' ')}
+- Campus & Cultural Activities: ${LEADERSHIP_PROFILE.activities.map((a) => `${a.title} (${a.period}): ${a.description}`).join(' ')}
 - Engineering Portals: ${DISCIPLINE_DOORS.map((d) => `${d.title} (${d.featuredWork.join(', ')})`).join('; ')}
 - Experience:
 ${EXPERIENCE_ITEMS.map((e) => `  - ${e.role} (${e.company}, ${e.period}): ${e.bullets.join(' ')}`).join('\n')}

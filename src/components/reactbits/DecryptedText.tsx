@@ -19,7 +19,7 @@ interface DecryptedTextProps {
 export const DecryptedText: React.FC<DecryptedTextProps> = ({
   text,
   animateOn = 'view',
-  speed = 16,
+  speed = 24,
   className = '',
   style,
 }) => {
@@ -87,7 +87,7 @@ export const DecryptedText: React.FC<DecryptedTextProps> = ({
       hasPlayedRef.current = false;
       const st = ScrollTrigger.create({
         trigger: elRef.current,
-        start: 'top 95%',
+        start: 'top 88%',
         once: true,
         onEnter: () => {
           if (!hasPlayedRef.current) {
